@@ -203,7 +203,7 @@ def _provider_inputs(model: dict[str, Any], *, media_type: str) -> list[IO.Input
             placeholder='Example: {"steps": 28}',
             tooltip=(
                 "Escape hatch for live allowlisted provider parameters. Friendly controls win "
-                "on conflicts. In strict mode, unknown keys are rejected before billing."
+                "on conflicts. In strict mode, unknown keys are rejected before submission."
             ),
         )
     )
@@ -728,16 +728,9 @@ class OpenRouterStudioImage(IO.ComfyNode):
                     tooltip="Every image model in the current OpenRouter image catalogue.",
                 ),
                 IO.Boolean.Input(
-                    "confirm_paid_generation",
-                    default=False,
-                    label_on="PAID REQUEST ENABLED",
-                    label_off="paid request locked",
-                    tooltip="Must be enabled for every paid image submission.",
-                ),
-                IO.Boolean.Input(
                     "strict_validation",
                     default=True,
-                    tooltip="Reject controls not advertised for the selected model/endpoint before billing.",
+                    tooltip="Reject controls not advertised for the selected model or endpoint before submission.",
                 ),
                 IO.Boolean.Input(
                     "save_raw_artifacts",
@@ -787,7 +780,6 @@ class OpenRouterStudioImage(IO.ComfyNode):
     async def execute(
         cls,
         model: dict[str, Any],
-        confirm_paid_generation: bool,
         strict_validation: bool,
         save_raw_artifacts: bool,
         reference_max_megapixels: float,
@@ -823,12 +815,6 @@ class OpenRouterStudioImage(IO.ComfyNode):
             provider=provider,
             strict=bool(strict_validation),
         )
-        if not confirm_paid_generation:
-            raise RuntimeError(
-                "Paid image generation is locked. Review the model, output count, references, and "
-                "provider options, then enable confirm_paid_generation. No request was submitted."
-            )
-
         local_job_id = create_job(
             media_type="image",
             model_id=model_id,
@@ -937,16 +923,9 @@ class OpenRouterStudioVideo(IO.ComfyNode):
                     tooltip="Every video model in the current OpenRouter video catalogue.",
                 ),
                 IO.Boolean.Input(
-                    "confirm_paid_generation",
-                    default=False,
-                    label_on="PAID REQUEST ENABLED",
-                    label_off="paid request locked",
-                    tooltip="Must be enabled for every paid video submission.",
-                ),
-                IO.Boolean.Input(
                     "strict_validation",
                     default=True,
-                    tooltip="Validate catalogue capabilities and provider allowlists before billing.",
+                    tooltip="Validate catalogue capabilities and provider allowlists before submission.",
                 ),
                 IO.Float.Input(
                     "reference_max_megapixels",
@@ -978,7 +957,7 @@ class OpenRouterStudioVideo(IO.ComfyNode):
                     max=86_400,
                     step=60,
                     advanced=True,
-                    tooltip="Stopping local polling does not cancel the remote paid job.",
+                    tooltip="Stopping local polling does not cancel the remote job.",
                 ),
                 IO.Int.Input(
                     "rerun_nonce",
@@ -1006,7 +985,6 @@ class OpenRouterStudioVideo(IO.ComfyNode):
     async def execute(
         cls,
         model: dict[str, Any],
-        confirm_paid_generation: bool,
         strict_validation: bool,
         reference_max_megapixels: float,
         callback_url: str,
@@ -1126,13 +1104,6 @@ class OpenRouterStudioVideo(IO.ComfyNode):
             reference_image_count=image_ref_count + len(frame_images),
             has_frame=bool(frame_images),
         )
-        if not confirm_paid_generation:
-            estimate_text = f" Estimated catalogue cost: ${estimated:.4f}." if estimated is not None else ""
-            raise RuntimeError(
-                "Paid video generation is locked. Review duration, size, audio, references, and provider "
-                f"options, then enable confirm_paid_generation.{estimate_text} No request was submitted."
-            )
-
         local_job_id = create_job(
             media_type="video",
             model_id=model_id,
@@ -1252,7 +1223,7 @@ class OpenRouterStudioResumeVideo(IO.ComfyNode):
             category=CATEGORY_VIDEO,
             description=(
                 "Resume polling or re-download an existing OpenRouter video by local ledger ID or provider job ID. "
-                "This node performs no paid generation POST."
+                "This node never submits a new generation request."
             ),
             search_aliases=["resume OpenRouter", "fetch video job", "recover video"],
             inputs=[

@@ -12,7 +12,7 @@ A catalogue-driven OpenRouter image and video production suite for ComfyUI. Inst
 
 > OpenRouter Studio is an independent community integration. It is not affiliated with or endorsed by OpenRouter or Comfy Org.
 
-OpenRouter Studio is designed for real production work: credentials never enter the workflow, every paid submission requires an explicit confirmation, video task IDs are recorded before polling, and interrupted video jobs can be resumed without paying for a duplicate generation.
+OpenRouter Studio is designed for real production work: credentials never enter the workflow, video task IDs are recorded before polling, and interrupted video jobs can be resumed without submitting a duplicate generation.
 
 ## Highlights
 
@@ -46,7 +46,7 @@ OpenRouter Studio requires ComfyUI 0.28.0 or newer. Manager will show the compat
 1. Open **Manager** in ComfyUI.
 2. Search node packs for **OpenRouter Studio** and select **Install**.
 3. Restart ComfyUI. The “One key. The whole studio.” screen opens automatically.
-4. Paste your own OpenRouter key and select **Connect OpenRouter**. Saving it creates no generation and no charge.
+4. Paste your own OpenRouter key and select **Connect OpenRouter**.
 
 That is all; no model downloads are required. Manager also handles future updates. If the first-run screen is dismissed, use **Add your API key** at the bottom-right of ComfyUI or right-click any OpenRouter Studio node and choose **Set up OpenRouter API key**.
 
@@ -59,7 +59,7 @@ That is all; no model downloads are required. Manager also handles future update
    - Windows: `setup_windows.bat`
 
    The installer finds common Desktop, portable, and source-checkout locations, uses ComfyUI's own Python, installs the pack safely, and pauses so you can read the result. It does not ask for or receive your key. On Windows Portable and common ComfyUI Desktop layouts, the launcher can use ComfyUI's bundled Python even when system Python is not installed.
-3. **Restart ComfyUI.** The “One key. The whole studio.” screen opens automatically. Paste the key and select **Connect OpenRouter**. Saving it creates no generation and no charge.
+3. **Restart ComfyUI.** The “One key. The whole studio.” screen opens automatically. Paste the key and select **Connect OpenRouter**.
 
 That is the complete local setup. Add one of the four nodes under **OpenRouter Studio** when you are ready to create. If you dismiss the first-run screen, use the persistent **Add your API key** button at the bottom-right of ComfyUI. You can also right-click any OpenRouter Studio node and choose **Set up OpenRouter API key**.
 
@@ -131,13 +131,11 @@ Optional environment variables:
 2. Select the model first. Its model panel will repopulate with the exact normalized and provider-specific options known for that model.
 3. Add a prompt and any references. Leave a control at **provider default** unless you need to override it.
 4. Review provider routing, resolution/duration, generated-audio choice, and any displayed cost estimate.
-5. Turn on **confirm paid generation** only for the queue run you intend to purchase, then queue the workflow.
-
-The confirmation control defaults to off. Catalogue browsing, status checks, and resuming an already-submitted video are read-only operations and do not create a new paid task.
+5. Queue the workflow. Image and video generation nodes submit immediately using the selected settings; the resume and status nodes never create a new generation task.
 
 ## Billing and retry semantics
 
-OpenRouter image generation is a paid synchronous request. Video generation is a paid asynchronous task. OpenRouter Studio deliberately does **not** retry either generation `POST`, because OpenRouter does not document an idempotency contract for these endpoints and an automatic retry could buy a duplicate result.
+Image generation is synchronous; video generation is an asynchronous task. OpenRouter Studio deliberately does **not** retry either generation `POST`, because OpenRouter does not document an idempotency contract for these endpoints and an automatic retry could create a duplicate result.
 
 Read-only status polling and completed-media downloads use bounded retries for transient failures. Cost shown before generation is an estimate from current catalogue SKUs, not a quote; provider billing remains authoritative.
 
@@ -190,7 +188,7 @@ Raw generated files are retained where possible. Raster results can be batched e
 
 - Workflows contain model settings and prompts, but never the API key managed by this pack.
 - The ledger stores hashes and redacted summaries, not raw prompts or base64 reference payloads.
-- Reference media is encoded locally and sent to OpenRouter only when a confirmed generation is queued.
+- Reference media is encoded locally and sent to OpenRouter when the corresponding generation node is queued.
 - OpenRouter's video-generation guide states that video generation is not Zero Data Retention eligible. Apply your own privacy and rights policy before uploading people, client material, or confidential assets.
 
 ## Troubleshooting

@@ -11,7 +11,7 @@ body:
     id: version
     attributes:
       label: OpenRouter Studio version
-      placeholder: 0.1.0
+      placeholder: 0.2.0
     validations:
       required: true
   - type: input
@@ -44,7 +44,7 @@ body:
     id: steps
     attributes:
       label: Reproduction steps
-      description: Keep confirm paid generation off unless the problem genuinely requires a paid request.
+      description: Use the smallest reproducible workflow and remove all secrets and private content.
       placeholder: |
         1. Add ...
         2. Select ...

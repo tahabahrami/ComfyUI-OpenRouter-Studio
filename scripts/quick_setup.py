@@ -270,9 +270,12 @@ def _resolve_executable(value: Union[str, Path]) -> Optional[Path]:
     raw = str(value)
     expanded = Path(raw).expanduser()
     if expanded.is_file():
-        return expanded.resolve(strict=False)
+        # Keep a virtual-environment launcher path intact. Resolving its symlink
+        # can silently switch Python back to the base interpreter and install
+        # dependencies outside the environment that actually runs ComfyUI.
+        return expanded.absolute()
     located = shutil.which(raw)
-    return Path(located).resolve(strict=False) if located else None
+    return Path(located).absolute() if located else None
 
 
 def find_comfy_python(
@@ -288,12 +291,14 @@ def find_comfy_python(
         return resolved
 
     candidates = _python_paths(comfy_root)
-    current = (current_python or Path(sys.executable)).resolve(strict=False)
+    current = (current_python or Path(sys.executable)).absolute()
     if _inside(current, comfy_root.parent):
         candidates.append(current)
     for candidate in candidates:
         if candidate.is_file():
-            return candidate.resolve(strict=False)
+            # Do not resolve venv/bin/python symlinks; their path determines
+            # which site-packages Python loads.
+            return candidate.absolute()
     raise SetupError(
         "ComfyUI's Python was not found. Re-run with --python pointing to the Python "
         "executable used to launch ComfyUI."
@@ -744,7 +749,7 @@ def run_setup(
         reporter.info("Restart ComfyUI, then find the nodes under OpenRouter Studio.")
         if arguments.skip_key:
             reporter.info("When the connection screen opens, paste your one OpenRouter key.")
-        reporter.info("Paid generation stays blocked until you enable its confirmation control.")
+        reporter.info("Image and video nodes submit to OpenRouter when queued.")
     return SetupPaths(comfy_root, comfy_python, user_directory, installed_project)
 
 

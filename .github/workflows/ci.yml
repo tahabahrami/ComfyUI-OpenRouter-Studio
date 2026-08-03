@@ -58,6 +58,10 @@ jobs:
         with:
           node-version: "22"
       - name: Check JavaScript syntax
-        run: node --check web/openrouter_studio.js
+        run: |
+          node --check web/openrouter_studio.js
+          node --check web/migrations.js
+      - name: Test frontend migrations
+        run: node --test tests/frontend_migrations.test.mjs
       - name: Check JavaScript formatting
-        run: npx --yes prettier@3.6.2 --check web/openrouter_studio.js
+        run: npx --yes prettier@3.6.2 --check web/openrouter_studio.js web/migrations.js tests/frontend_migrations.test.mjs

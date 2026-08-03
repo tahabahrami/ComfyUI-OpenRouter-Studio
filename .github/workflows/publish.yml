@@ -40,7 +40,10 @@ jobs:
       - name: Run release tests
         run: python -W error::ResourceWarning -m unittest discover -s tests -v
       - name: Check frontend syntax
-        run: node --check web/openrouter_studio.js
+        run: |
+          node --check web/openrouter_studio.js
+          node --check web/migrations.js
+          node --test tests/frontend_migrations.test.mjs
       - name: Verify permanent Registry identity
         shell: bash
         run: |

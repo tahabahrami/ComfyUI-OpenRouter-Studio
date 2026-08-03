@@ -2,7 +2,7 @@
 
 ## Report a vulnerability privately
 
-Please use [GitHub private vulnerability reporting](https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio/security/advisories/new) for credential handling, request validation, local-route, dependency, or paid-generation safety issues.
+Please use [GitHub private vulnerability reporting](https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio/security/advisories/new) for credential handling, request validation, local-route, dependency, or generation safety issues.
 
 Do not open a public issue containing:
 
@@ -19,4 +19,4 @@ Security fixes are applied to the latest published release. Update through Comfy
 
 ## Billing safety
 
-Generation submissions are intentionally not retried automatically. Stopping local video polling does not cancel the remote provider task. Review [Security, billing, and recovery](docs/SECURITY_AND_RECOVERY.md) before reproducing an issue with a paid request.
+Generation submissions are intentionally not retried automatically. Stopping local video polling does not cancel the remote provider task. Review [Security, billing, and recovery](docs/SECURITY_AND_RECOVERY.md) before reproducing an issue with a generation request.

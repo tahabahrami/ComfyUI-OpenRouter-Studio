@@ -6,6 +6,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-08-03
+
+### Changed
+
+- Image and video nodes now submit directly to OpenRouter when queued, with no separate run-control widget.
+- Simplified the first-run screen, setup output, user documentation, examples, and Registry banner around the direct queue behavior.
+- Workflows saved with `0.1.0` should recreate existing Image and Video nodes once after upgrading because their serialized widget layout changed.
+
 ## [0.1.0] - 2026-08-03
 
 ### Added
@@ -17,7 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Raw SVG artifact preservation with `resvg-py` preview rasterization.
 - Native ComfyUI image/mask batching and video/poster outputs.
 - Secure BYOK configuration through environment variables or a mode-`0600` server-side credential file.
-- Explicit paid-generation confirmation and non-retrying generation submissions.
+- Direct image and video generation with non-retrying generation submissions.
 - Persistent SQLite video-job ledger and resume semantics for interrupted polling.
 - Live catalogue refresh with cache and bundled-snapshot fallbacks.
 - Bundled 2026-08-03 snapshot containing 38 image and 20 video models.
@@ -35,7 +43,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - API keys are excluded from node inputs and workflow serialization.
 - Stored credentials fail closed when Unix file permissions are too broad.
 - Prompt text and embedded reference bytes are redacted from the local ledger.
-- Paid generation `POST` requests are never retried automatically.
+- Generation `POST` requests are never retried automatically.
 - Browser credential changes are restricted to same-origin loopback ComfyUI requests, use bounded JSON bodies and explicit replacement/deletion intent, never echo the key, and never trigger provider traffic or generation.
 
 ### Known upstream limitations
@@ -44,5 +52,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Video generation is not Zero Data Retention eligible according to OpenRouter's video guide.
 - Cost calculations are catalogue-derived estimates and are not provider quotes.
 
-[Unreleased]: https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio/releases/tag/v0.1.0

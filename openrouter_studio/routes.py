@@ -2,7 +2,7 @@
 
 Read endpoints expose operational metadata only. Credential changes are accepted
 only from the same-origin loopback ComfyUI page and are written immediately to the
-private server-side store. No route in this module can submit paid generation work.
+private server-side store. No route in this module can submit generation work.
 """
 
 from __future__ import annotations
@@ -548,7 +548,7 @@ async def get_job_handler(request: web.Request) -> web.Response:
 
 
 async def refresh_catalog_handler(_request: web.Request) -> web.Response:
-    # This calls public catalogue endpoints only. It cannot create paid jobs.
+    # This calls public catalogue endpoints only. It cannot create generation jobs.
     async with _REFRESH_LOCK:
         try:
             catalog = await refresh_catalog()

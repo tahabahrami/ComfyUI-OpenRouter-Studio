@@ -1,5 +1,9 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
+import {
+  LEGACY_GENERATION_NODE_IDS,
+  migrateLegacyGenerationWidgets,
+} from "./migrations.js";
 
 const EXTENSION_NAME = "OpenRouterStudio.Interface";
 const API_ROOT = "/openrouter_studio";
@@ -116,7 +120,6 @@ function friendlyWidgetLabel(name) {
   const exact = {
     provider_options_json: "provider options · JSON",
     remote_references_json: "remote references · JSON",
-    confirm_paid_generation: "confirm paid generation",
     strict_validation: "strict validation",
     save_raw_artifacts: "save raw artifacts",
     reference_max_megapixels: "reference max megapixels",
@@ -564,7 +567,7 @@ function renderCredentialStage(stage, { replace = false } = {}) {
       <p class="ors-setup__kicker">Managed by ComfyUI</p>
       <h3 id="ors-setup-stage-title" tabindex="-1">Your key is already active</h3>
       <p class="ors-setup__copy">ComfyUI received this key from the <code>OPENROUTER_API_KEY</code> environment variable. For safety, a browser cannot replace or remove it.</p>
-      <div class="ors-setup__trust"><span class="ors-setup__trust-mark">✓</span><span>OpenRouter Studio is ready. Adding a key does not generate media; paid generation still requires confirmation inside each node.</span></div>
+      <div class="ors-setup__trust"><span class="ors-setup__trust-mark">✓</span><span>OpenRouter Studio is ready. Your key stays outside workflows and is never shown on this page.</span></div>
       <div class="ors-setup__actions"><button class="ors-setup__primary" type="button" data-close-setup>Start creating</button></div>
     `;
     stage
@@ -672,7 +675,7 @@ function renderCredentialStage(stage, { replace = false } = {}) {
         <input class="ors-setup__input" id="ors-api-key" data-api-key type="password" name="openrouter-api-key" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" placeholder="sk-or-v1-…" ${browserCanSave ? "" : "disabled"}>
         <button class="ors-setup__reveal" type="button" data-reveal-key aria-label="Show API key" aria-controls="ors-api-key" aria-pressed="false" ${browserCanSave ? "" : "disabled"}>Show</button>
       </div>
-      <p class="ors-setup__hint" id="ors-key-hint">Saving the key does not generate media or create a charge.</p>
+      <p class="ors-setup__hint" id="ors-key-hint">Your key is stored in ComfyUI's owner-private local data, outside every workflow.</p>
       <div class="ors-setup__actions">
         <button class="ors-setup__primary" type="submit" ${browserCanSave ? "" : "disabled"}>${replace ? "Replace saved key" : "Connect OpenRouter"}</button>
         <button class="ors-setup__secondary" type="button" data-cancel-setup>${replace ? "Back" : "Not now"}</button>
@@ -815,7 +818,7 @@ function openSetupWizard({
         <ol class="ors-setup__steps">
           <li><strong>Get a key</strong>OpenRouter gives you one private key.</li>
           <li><strong>Paste it here</strong>It stays outside every workflow.</li>
-          <li><strong>Start creating</strong>Choose a model and confirm each paid run.</li>
+          <li><strong>Start creating</strong>Choose a model and queue your workflow.</li>
         </ol>
       </div>
       <div class="ors-setup__main" data-credential-stage></div>
@@ -923,6 +926,21 @@ async function refreshCatalogue() {
 
 app.registerExtension({
   name: EXTENSION_NAME,
+
+  beforeRegisterNodeDef(nodeType, nodeData) {
+    const nodeId = nodeData?.name ?? nodeType?.comfyClass;
+    if (!LEGACY_GENERATION_NODE_IDS.has(nodeId)) return;
+    if (nodeType.prototype.__openRouterStudioMigratesVersion010) return;
+    nodeType.prototype.__openRouterStudioMigratesVersion010 = true;
+
+    const previousConfigure = nodeType.prototype.configure;
+    nodeType.prototype.configure = function configureOpenRouterStudio(
+      serialized,
+    ) {
+      migrateLegacyGenerationWidgets(this, serialized);
+      return previousConfigure.apply(this, arguments);
+    };
+  },
 
   async setup() {
     injectSetupStyles();

@@ -44,7 +44,7 @@ The video catalogue can advertise:
 - accepted input modalities through the model architecture
 - provider price SKUs
 
-Exact `size` takes precedence over `resolution` plus `aspect_ratio`. A frame-conditioned MiniMax H3 request omits the normalized aspect ratio because the supplied frame defines it. Strict validation rejects impossible combinations before a paid submission.
+Exact `size` takes precedence over `resolution` plus `aspect_ratio`. A frame-conditioned MiniMax H3 request omits the normalized aspect ratio because the supplied frame defines it. Strict validation rejects impossible combinations before submission.
 
 ## References
 
@@ -139,4 +139,4 @@ Before committing a refreshed snapshot:
 4. Review pricing changes separately from capability changes.
 5. Run the local payload and catalogue tests without an API key.
 
-Never use a paid generation as a catalogue-refresh test.
+Never use a generation request as a catalogue-refresh test.

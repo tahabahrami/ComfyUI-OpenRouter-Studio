@@ -3,6 +3,7 @@ __pycache__/
 .DS_Store
 .coverage
 .pytest_cache/
+.playwright-cli/
 build/
 dist/
 *.egg-info/

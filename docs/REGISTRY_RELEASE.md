@@ -7,9 +7,9 @@ OpenRouter Studio includes the package structure expected by current ComfyUI cus
 1. Confirm the `tahabahrami` publisher is active and owns the publishing token.
 2. Confirm the immutable `openrouter-studio` node ID before the first publication.
 3. Verify the public source-repository and issue-tracker URLs under `[project.urls]`.
-4. Confirm that the package name `comfyui-openrouter-studio` and display name `OpenRouter Studio` are available and final.
+4. Confirm that the package name `openrouter-studio` and display name `OpenRouter Studio` are available and final.
 5. Bump the project version and convert the matching Changelog section from `Unreleased` to a dated release.
-6. Export and reopen sanitized example workflows with paid confirmation off.
+6. Export and reopen sanitized status, image, and video example workflows.
 7. Run the complete test suite using ComfyUI's Python environment.
 8. Install the built/released artifact into a clean ComfyUI profile and verify all four nodes plus the first-run connection wizard.
 9. Run `python3 scripts/quick_setup.py --dry-run` on macOS/Linux or `py scripts\quick_setup.py --dry-run` on Windows, from both an already-installed `custom_nodes` checkout and a folder outside ComfyUI.
@@ -45,4 +45,4 @@ Use the Python environment that launches the clean ComfyUI installation:
 /path/to/comfy-python -m unittest discover -s tests -v
 ```
 
-No paid generation is required for Registry acceptance testing.
+No live generation is required for Registry acceptance testing.

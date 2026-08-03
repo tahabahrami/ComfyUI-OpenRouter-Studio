@@ -101,7 +101,7 @@ class OpenRouterClient:
                 if attempt >= retries:
                     raise OpenRouterAPIError(
                         "OpenRouter request failed before a definitive response was received. "
-                        "The request was not retried to avoid duplicate paid work."
+                        "The request was not retried to avoid duplicate work."
                     ) from exc
                 await asyncio.sleep(min(20.0, (2**attempt) + random.random()))
         raise OpenRouterAPIError(f"OpenRouter request failed: {last_error}")
@@ -157,7 +157,7 @@ class OpenRouterClient:
         return await self._request_json("POST", "/images", payload=payload, retries=0)
 
     async def submit_video(self, payload: dict[str, Any]) -> dict[str, Any]:
-        # Generation POSTs are deliberately never retried: a retry could create a second paid job.
+        # Generation POSTs are deliberately never retried: a retry could create a duplicate job.
         return await self._request_json("POST", "/videos", payload=payload, retries=0)
 
     async def video_status(self, job_id: str) -> dict[str, Any]:

@@ -1,6 +1,6 @@
 # Security, billing, and recovery
 
-OpenRouter Studio is built around a simple rule: the workflow should be shareable without sharing credentials, and an interruption should not cause a second paid submission.
+OpenRouter Studio is built around a simple rule: the workflow should be shareable without sharing credentials, and an interruption should not cause a duplicate submission.
 
 ## Credential boundary
 
@@ -14,25 +14,11 @@ The key is never a node input and never belongs in workflow JSON. `scripts/confi
 
 The cross-platform `scripts/quick_setup.py` wizard uses the same secure configuration API. It does not accept the key as a command-line argument, because command lines may be exposed in shell history or process listings. Dependency installation receives an environment with `OPENROUTER_API_KEY` removed. Use `--dry-run` to inspect discovery and install actions without copying files, running pip, or requesting or storing a credential.
 
-The first-run browser screen writes a credential only when ComfyUI is opened on an exact loopback address (`localhost`, `127.0.0.1`, or `::1`). Its mutation endpoint requires JSON, a dedicated setup header, a matching same-origin `Origin`, a loopback socket peer and host, and a small bounded body. It refuses implicit replacement and requires explicit confirmation before deletion. The response never contains the key, and saving does not verify the key, contact OpenRouter, submit generation, or create a charge. Environment-managed credentials cannot be replaced or removed from the browser.
+The first-run browser screen writes a credential only when ComfyUI is opened on an exact loopback address (`localhost`, `127.0.0.1`, or `::1`). Its mutation endpoint requires JSON, a dedicated setup header, a matching same-origin `Origin`, a loopback socket peer and host, and a small bounded body. It refuses implicit replacement and requires explicit confirmation before deletion. The response never contains the key. Environment-managed credentials cannot be replaced or removed from the browser.
 
 This boundary prevents an ordinary remote web page or LAN view from changing the credential. It does not make untrusted ComfyUI custom nodes safe: custom nodes run code in the ComfyUI process, and frontend extensions share the ComfyUI origin. Install only node packs you trust. Use the terminal wizard when ComfyUI is hosted remotely.
 
 OpenRouter Studio sends authenticated requests only to the fixed `https://openrouter.ai/api/v1` base URL. Optional app-title and referrer headers contain no credential.
-
-## Paid submission gate
-
-Generation nodes have an explicit **confirm paid generation** control whose safe default is off. Turning it on authorizes the single queue execution you are running; it is not a spending cap, price lock, or blanket authorization for future queues.
-
-Before enabling it:
-
-- verify the model and provider route;
-- verify output count for images;
-- verify duration, resolution/size, audio, and references for video;
-- treat any displayed price as an estimate;
-- make sure you have rights to send every reference asset.
-
-Do not use ComfyUI's automatic queue-repeat features with paid confirmation left enabled unless repeated purchases are intentional.
 
 ## Why generation is not retried
 
@@ -90,13 +76,13 @@ If ComfyUI was interrupted:
 2. Copy the local or provider job ID from the original Video node output or error message. If it is unavailable, open `<your ComfyUI URL>/openrouter_studio/jobs` for the read-only recent-jobs list; direct SQLite inspection is an advanced fallback.
 3. Use the resume/fetch node.
 4. If the provider still reports processing, allow polling to continue or resume again later.
-5. If OpenRouter definitively reports failure, inspect the error and only then decide whether to purchase a new attempt.
+5. If OpenRouter definitively reports failure, inspect the error and only then decide whether to submit a new attempt.
 
 If no provider job ID was received and the submission status is ambiguous, inspect your OpenRouter activity/billing dashboard. A network timeout alone does not prove rejection.
 
 ## Privacy boundary
 
-Reference images, audio, and videos are encoded locally and included only in a confirmed request. Prompt and workflow data are still visible to anyone who receives the workflow itself.
+Reference images, audio, and videos are encoded locally and included when the corresponding generation node is queued. Prompt and workflow data are still visible to anyone who receives the workflow itself.
 
 OpenRouter's video-generation documentation states that video generation is not eligible for Zero Data Retention. Do not submit confidential, regulated, or client material unless your policy and OpenRouter/provider terms permit it.
 

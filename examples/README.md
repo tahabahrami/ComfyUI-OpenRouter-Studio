@@ -11,7 +11,7 @@ Purpose: verify installation, credential status, and catalogue source without sp
 3. Confirm that the catalogue reports live, cached, or bundled-snapshot data.
 4. Confirm the expected snapshot floor of 38 image and 20 video models when offline.
 
-This recipe must never require **confirm paid generation**.
+This recipe uses only the read-only status node.
 
 ## 2. Reference-guided image
 
@@ -22,7 +22,7 @@ Purpose: generate a model-aware image while preserving a reusable raw artifact.
 3. Select the model before configuring its dynamic panel.
 4. Set aspect ratio, resolution, output format, seed, and output count only when the selected endpoint advertises them.
 5. For a Recraft vector-capable model, choose SVG output and keep the raw artifact path from the node metadata.
-6. Review the request, turn on paid confirmation for this queue execution, and queue once.
+6. Review the request and queue once.
 
 Expected outputs: native `IMAGE` and `MASK` batches plus job/artifact metadata. SVG is retained raw and rasterized only for the ComfyUI preview.
 
@@ -36,7 +36,7 @@ Purpose: create a controlled transition or performance with bounded duration and
 4. Choose 4–15 seconds and a supported resolution/aspect ratio.
 5. Decide explicitly whether generated audio is desired. Add seed only when the selected model advertises it.
 6. Keep watermark/request-key controls at provider default unless the selected endpoint requires an override.
-7. Review the cost estimate, confirm this paid execution, and queue once.
+7. Review the settings and cost estimate, then queue once.
 8. Save both the local and provider job IDs from the output metadata.
 
 Expected outputs after completion: native `VIDEO`, poster `IMAGE`, job IDs, metadata, and estimated/actual cost when OpenRouter supplies it.
@@ -51,7 +51,7 @@ Purpose: combine visual, motion, and audio guidance with OpenRouter's MiniMax H3
 4. When a frame image is supplied, let the frame determine aspect ratio.
 5. Choose generated audio deliberately and set `aigc_watermark` only if you need to override the provider default.
 6. Do not search for a seed control: the current H3 catalogue entry does not advertise seed support.
-7. Confirm this paid execution and queue once.
+7. Review the settings and queue once.
 
 ## 5. Resume an interrupted video — no new submission
 
@@ -62,7 +62,7 @@ Purpose: recover a remote task after ComfyUI was stopped or polling was interrup
 3. Queue the resume node by itself.
 4. If still processing, wait or resume later. If completed, the node downloads the existing result.
 
-Resume must not require paid confirmation because it must not submit a new generation. OpenRouter currently exposes no video-cancel endpoint; stopping the local queue does not cancel remote work.
+Resume never submits a new generation. OpenRouter currently exposes no video-cancel endpoint; stopping the local queue does not cancel remote work.
 
 ## Export acceptance checklist
 
@@ -71,7 +71,6 @@ When JSON examples are added, each file should satisfy all of the following:
 - exported from the installed V3 nodes, not written by hand;
 - reopened in a clean ComfyUI session without missing-node or widget-order warnings;
 - contains no API key, credential path, personal prompt, job ID, or local output path;
-- has **confirm paid generation** off;
 - uses a model present in the bundled snapshot;
-- names whether queuing it is free or paid in a visible workflow note;
-- is tested without submitting a paid generation.
+- clearly labels status-only and generation workflows in a visible workflow note;
+- is tested without accidentally submitting generation.

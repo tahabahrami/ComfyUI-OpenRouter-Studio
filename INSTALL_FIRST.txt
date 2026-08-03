@@ -17,8 +17,8 @@ Installing this downloaded ZIP?
 After restart, the "One key. The whole studio." screen opens automatically.
 Paste your own OpenRouter API key and click Connect OpenRouter.
 
-Saving a key creates no media and no charge. Every paid generation remains
-blocked until you explicitly enable its confirmation control inside the node.
+Image and video nodes submit to OpenRouter when queued. Review the selected
+model and generation settings, then queue the workflow.
 
 Help and advanced installation options:
 https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio#installation

@@ -45,7 +45,7 @@
       <rect x="246" width="222" height="58" rx="18" fill="#182731" stroke="#53D39A" stroke-opacity="0.42"/>
       <text x="357" y="37" text-anchor="middle" fill="#DDFBF0">20 video models</text>
       <rect x="486" width="267" height="58" rx="18" fill="#251D0F" stroke="#F4B942" stroke-opacity="0.55"/>
-      <text x="619.5" y="37" text-anchor="middle" fill="#FFF0C8">Paid-run safety gate</text>
+      <text x="619.5" y="37" text-anchor="middle" fill="#FFF0C8">Resumable video jobs</text>
     </g>
   </g>
 </svg>

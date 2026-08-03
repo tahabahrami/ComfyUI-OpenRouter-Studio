@@ -60,10 +60,33 @@ class DiscoveryTests(unittest.TestCase):
             bundled.parent.mkdir(parents=True)
             bundled.write_text("", encoding="utf-8")
 
-            self.assertEqual(quick_setup.find_comfy_python(root), bundled.resolve())
+            self.assertEqual(quick_setup.find_comfy_python(root), bundled.absolute())
             self.assertEqual(
                 quick_setup.find_comfy_python(root, requested=sys.executable),
-                Path(sys.executable).resolve(),
+                Path(sys.executable).absolute(),
+            )
+
+    @unittest.skipIf(os.name == "nt", "symlinked venv launchers are Unix-specific")
+    def test_python_keeps_venv_symlink_instead_of_resolving_to_base(self) -> None:
+        with tempfile.TemporaryDirectory() as raw:
+            base = Path(raw)
+            root = make_comfy_root(base)
+            base_python = base / "standalone-env" / "bin" / "python3.13"
+            base_python.parent.mkdir(parents=True)
+            base_python.write_text("", encoding="utf-8")
+            standalone_python = base / "standalone-env" / "bin" / "python"
+            standalone_python.symlink_to(base_python)
+            venv_python = root / ".venv" / "bin" / "python"
+            venv_python.parent.mkdir(parents=True)
+            venv_python.symlink_to(base_python)
+
+            selected = quick_setup.find_comfy_python(root)
+
+            self.assertEqual(selected, venv_python.absolute())
+            self.assertNotEqual(selected, base_python.resolve())
+            self.assertEqual(
+                quick_setup.find_comfy_python(root, requested=venv_python),
+                venv_python.absolute(),
             )
 
     def test_user_directory_is_read_from_marker_only(self) -> None:
