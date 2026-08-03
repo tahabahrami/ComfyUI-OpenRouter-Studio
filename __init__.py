@@ -19,7 +19,7 @@ register_routes()
 
 
 class OpenRouterStudioExtension(ComfyExtension):
-    """Register the catalogue-driven image, video, resume, and status nodes."""
+    """Register catalogue-driven generation, recovery, asset, and status nodes."""
 
     @override
     async def get_node_list(self) -> list[type[io.ComfyNode]]:

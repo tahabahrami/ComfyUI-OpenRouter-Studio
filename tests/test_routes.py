@@ -97,6 +97,310 @@ class RouteProjectionTests(unittest.TestCase):
         self.assertNotIn("/private/output", encoded)
         self.assertNotIn("sk-or", encoded)
         self.assertEqual(public["output_name"], "video.mp4")
+        self.assertIn("reference_summary", public)
+        self.assertFalse(public["reference_summary"]["available"])
+
+    def test_reference_summary_exposes_only_safe_derived_provenance(self) -> None:
+        digest = "a" * 64
+        job = {
+            "local_job_id": "local-id",
+            "provider_job_id": "provider-id",
+            "media_type": "video",
+            "model_id": "video/model",
+            "status": "completed",
+            "request_summary": {
+                "model": "video/model",
+                "prompt": {"sha256": "b" * 64, "chars": 123},
+                "callback_url": {"url_sha256": "c" * 64, "chars": 44},
+                "input_references": [
+                    {
+                        "type": "image_url",
+                        "image_url": {
+                            "url": {"data_url_sha256": digest, "chars": 4_096}
+                        },
+                    },
+                    {
+                        "type": "video_url",
+                        "video_url": {
+                            "url": {"url_sha256": digest, "chars": 70}
+                        },
+                    },
+                    {
+                        "type": "audio_url",
+                        "audio_url": {"url": {"chars": 80}},
+                    },
+                    {
+                        "type": "private_url",
+                        "private_url": {"url": "https://private.invalid"},
+                    },
+                ],
+                "frame_images": [
+                    {
+                        "type": "image_url",
+                        "frame_type": "first_frame",
+                        "image_url": {
+                            "url": {"data_url_sha256": digest, "chars": 3_000}
+                        },
+                    }
+                ],
+                "studio_reference_manifest": [
+                    {
+                        "ordinal": 1,
+                        "asset_id": "123e4567-e89b-42d3-a456-426614174000",
+                        "role": "subject",
+                        "mention": "explicit",
+                        "input_slot": "reference_image_1",
+                        "prompt": "private prompt",
+                        "url": "https://private.invalid",
+                    },
+                    {
+                        "ordinal": 4,
+                        "asset_id": "123e4567-e89b-42d3-a456-426614174001",
+                        "role": "first_frame",
+                        "mention": "guided",
+                        "input_slot": "first_frame",
+                    },
+                    {
+                        "ordinal": 5,
+                        "asset_id": "../../private-file",
+                        "role": "untrusted",
+                        "mention": "@image_ref5",
+                        "input_slot": "../../private",
+                    },
+                ],
+            },
+        }
+
+        reference = routes._public_reference_summary(job)
+
+        self.assertTrue(reference["available"])
+        self.assertEqual(reference["attached_count"], 2)
+        self.assertEqual(reference["input_count"], 3)
+        self.assertEqual(reference["frame_count"], 1)
+        self.assertEqual(reference["total"], 4)
+        self.assertEqual(reference["encoded_count"], 3)
+        self.assertEqual(reference["types"], ["image", "video", "audio"])
+        self.assertEqual(reference["sources"], ["input_references", "frame_images"])
+        self.assertEqual(reference["submission_evidence"], "provider_responded")
+        self.assertEqual(
+            reference["items"][0]["asset_id"],
+            "123e4567-e89b-42d3-a456-426614174000",
+        )
+        self.assertFalse(reference["items"][2]["encoded"])
+        self.assertEqual(reference["items"][3]["input_slot"], "first_frame")
+
+        encoded = json.dumps(reference)
+        for private in (
+            digest,
+            "sha256",
+            "chars",
+            "url",
+            "prompt",
+            "private.invalid",
+            "../../",
+        ):
+            with self.subTest(private=private):
+                self.assertNotIn(private, encoded)
+
+    def test_reference_manifest_reconciles_mixed_containers_by_input_slot(self) -> None:
+        digest = "d" * 64
+        frame_asset = "123e4567-e89b-42d3-a456-426614174010"
+        guide_asset = "123e4567-e89b-42d3-a456-426614174011"
+        summary = routes._public_reference_summary(
+            {
+                "media_type": "video",
+                "status": "completed",
+                "request_summary": {
+                    "model": "legacy/mixed-video",
+                    # Payload containers are stored input references first, even
+                    # though this older UI displayed its frame first.
+                    "input_references": [
+                        {
+                            "type": "image_url",
+                            "image_url": {
+                                "url": {
+                                    "data_url_sha256": digest,
+                                    "chars": 2_000,
+                                }
+                            },
+                        }
+                    ],
+                    "frame_images": [
+                        {
+                            "type": "image_url",
+                            "frame_type": "first_frame",
+                            "image_url": {
+                                "url": {
+                                    "data_url_sha256": digest,
+                                    "chars": 3_000,
+                                }
+                            },
+                        }
+                    ],
+                    "studio_reference_manifest": [
+                        {
+                            "ordinal": 1,
+                            "asset_id": frame_asset,
+                            "role": "first_frame",
+                            "mention": "guided",
+                            "input_slot": "first_frame",
+                        },
+                        {
+                            "ordinal": 2,
+                            "asset_id": guide_asset,
+                            "role": "style",
+                            "mention": "explicit",
+                            "input_slot": "reference_image_1",
+                        },
+                    ],
+                },
+            }
+        )
+
+        self.assertEqual(summary["encoded_count"], 2)
+        self.assertEqual(summary["total"], 2)
+        self.assertEqual(
+            [
+                (item["ordinal"], item["asset_id"], item["input_slot"], item["source"])
+                for item in summary["items"]
+            ],
+            [
+                (1, frame_asset, "first_frame", "frame_images"),
+                (2, guide_asset, "reference_image_1", "input_references"),
+            ],
+        )
+
+    def test_reference_reconciliation_prevents_slot_collisions_and_keeps_legacy_fallback(self) -> None:
+        digest = "e" * 64
+        first_asset = "123e4567-e89b-42d3-a456-426614174020"
+        duplicate_asset = "123e4567-e89b-42d3-a456-426614174021"
+        reference = {
+            "type": "image_url",
+            "image_url": {
+                "url": {"data_url_sha256": digest, "chars": 2_000}
+            },
+        }
+        collision = routes._public_reference_summary(
+            {
+                "media_type": "image",
+                "status": "completed",
+                "request_summary": {
+                    "model": "image/model",
+                    "input_references": [reference],
+                    "studio_reference_manifest": [
+                        {
+                            "ordinal": 1,
+                            "asset_id": first_asset,
+                            "role": "subject",
+                            "input_slot": "reference_image_1",
+                        },
+                        {
+                            "ordinal": 2,
+                            "asset_id": duplicate_asset,
+                            "role": "style",
+                            "input_slot": "reference_image_1",
+                        },
+                    ],
+                },
+            }
+        )
+        self.assertEqual(collision["encoded_count"], 1)
+        self.assertEqual(collision["total"], 1)
+        self.assertEqual(collision["items"][0]["asset_id"], first_asset)
+        self.assertTrue(collision["items"][0]["encoded"])
+        self.assertEqual(collision["items"][1]["asset_id"], duplicate_asset)
+        self.assertFalse(collision["items"][1]["encoded"])
+        self.assertNotIn("source", collision["items"][1])
+
+        legacy = routes._public_reference_summary(
+            {
+                "media_type": "image",
+                "status": "completed",
+                "request_summary": {
+                    "model": "image/model",
+                    "input_references": [reference],
+                    "studio_reference_manifest": [
+                        {
+                            "ordinal": 1,
+                            "asset_id": first_asset,
+                            "role": "subject",
+                        }
+                    ],
+                },
+            }
+        )
+        self.assertEqual(legacy["items"][0]["asset_id"], first_asset)
+        self.assertTrue(legacy["items"][0]["encoded"])
+
+    def test_job_projection_never_reflects_hostile_error_or_status_text(self) -> None:
+        hostile = (
+            "private prompt; https://example.invalid/private?token=abc; "
+            "data:image/png;base64,PRIVATE; /Users/private/output.png; "
+            "Authorization: Bearer sk-or-v1-super-secret"
+        )
+        public = routes._public_job(
+            {
+                "local_job_id": "local-id",
+                "media_type": "image",
+                "model_id": "image/model",
+                "status": hostile,
+                "error": hostile,
+                "request_summary": {"model": "image/model"},
+            }
+        )
+
+        self.assertEqual(public["status"], "unknown")
+        self.assertEqual(
+            public["error"],
+            "Generation encountered an error. Check local server logs for details.",
+        )
+        encoded = json.dumps(public)
+        for private in (
+            "private prompt",
+            "example.invalid",
+            "data:image",
+            "/Users/private",
+            "sk-or-v1",
+            "super-secret",
+        ):
+            with self.subTest(private=private):
+                self.assertNotIn(private, encoded)
+
+    def test_reference_summary_availability_and_submission_evidence_are_honest(self) -> None:
+        unavailable = (
+            {},
+            {"request_summary": {"resume_provider_job_id": "provider-private"}},
+            {
+                "media_type": "video",
+                "status": "resuming",
+                "request_summary": {"resume_provider_job_id": "provider-private"},
+            },
+        )
+        for job in unavailable:
+            with self.subTest(job=job):
+                summary = routes._public_reference_summary(job)
+                self.assertFalse(summary["available"])
+                self.assertEqual(summary["submission_evidence"], "unknown")
+                self.assertEqual(summary["items"], [])
+
+        base = {
+            "media_type": "image",
+            "request_summary": {"model": "image/model", "n": 1},
+        }
+        expected = {
+            "prepared": "not_started",
+            "submitting": "dispatch_started",
+            "submission_unknown": "outcome_unknown",
+            "completed": "provider_responded",
+            "unexpected-local-state": "unknown",
+        }
+        for status, evidence in expected.items():
+            with self.subTest(status=status):
+                summary = routes._public_reference_summary({**base, "status": status})
+                self.assertTrue(summary["available"])
+                self.assertEqual(summary["total"], 0)
+                self.assertEqual(summary["encoded_count"], 0)
+                self.assertEqual(summary["submission_evidence"], evidence)
 
 
 class RouteHandlerTests(unittest.IsolatedAsyncioTestCase):
@@ -149,6 +453,18 @@ class RouteHandlerTests(unittest.IsolatedAsyncioTestCase):
             response_json(response)["catalog"]["counts"],
             {"images": 1, "videos": 1},
         )
+
+    async def test_techniques_route_returns_public_recipe_graphs(self) -> None:
+        response = await routes.get_techniques_handler(Request())
+        body = response_json(response)
+
+        self.assertEqual(response.status, 200)
+        self.assertEqual(body["schema_version"], 1)
+        self.assertEqual(len(body["techniques"]), 6)
+        self.assertTrue(body["techniques"][0]["graph"]["nodes"])
+        encoded = json.dumps(body)
+        self.assertNotIn("api_key", encoded.lower())
+        self.assertNotIn("authorization", encoded.lower())
 
     async def test_jobs_route_returns_only_projected_rows(self) -> None:
         rows = [

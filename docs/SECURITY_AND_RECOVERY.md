@@ -84,11 +84,15 @@ If no provider job ID was received and the submission status is ambiguous, inspe
 
 Reference images, audio, and videos are encoded locally and included when the corresponding generation node is queued. Prompt and workflow data are still visible to anyone who receives the workflow itself.
 
+Studio's asset library is separate from the job ledger. Images, painted masks, and a small allowlisted metadata projection are stored below the owner-private ComfyUI user directory. Uploads are accepted only from the exact loopback ComfyUI origin with a dedicated mutation header; byte and pixel limits are enforced before storage, filenames are generated server-side, and public responses never include filesystem paths or free-form prompts. A saved workflow may contain an asset UUID, but not the media itself; another machine must import its own copy.
+
+The local HTTP boundary protects against ordinary cross-site or LAN requests. It does not isolate one installed custom node from another: all trusted frontend extensions share the ComfyUI origin, and Python custom nodes run as the ComfyUI user.
+
 OpenRouter's video-generation documentation states that video generation is not eligible for Zero Data Retention. Do not submit confidential, regulated, or client material unless your policy and OpenRouter/provider terms permit it.
 
 ## Backup and migration
 
-Back up `jobs.sqlite3` if provider task recovery matters. Copying the ledger and output files is sufficient for local history, but the API key should be reconfigured on the destination machine instead of copied casually.
+Back up `jobs.sqlite3` if provider task recovery matters. To migrate the Studio library, copy `studio_assets.sqlite3` and the matching `studio_assets/` directory together while ComfyUI is stopped. Copying the ledger, asset store, and output files is sufficient for local history, but the API key should be reconfigured on the destination machine instead of copied casually.
 
 SQLite uses write-ahead logging. When copying a live database, stop ComfyUI first or use a SQLite-aware backup method so the main database and WAL are consistent.
 

@@ -11,7 +11,7 @@ OpenRouter Studio includes the package structure expected by current ComfyUI cus
 5. Bump the project version and convert the matching Changelog section from `Unreleased` to a dated release.
 6. Export and reopen sanitized status, image, and video example workflows.
 7. Run the complete test suite using ComfyUI's Python environment.
-8. Install the built/released artifact into a clean ComfyUI profile and verify all four nodes plus the first-run connection wizard.
+8. Install the built/released artifact into a clean ComfyUI profile and verify all five nodes, Studio Mode, scoped queueing, asset upload/editor save, and the first-run connection wizard.
 9. Run `python3 scripts/quick_setup.py --dry-run` on macOS/Linux or `py scripts\quick_setup.py --dry-run` on Windows, from both an already-installed `custom_nodes` checkout and a folder outside ComfyUI.
 10. Confirm the release contains no API key, credential file, job ledger, catalogue cache, generated media, absolute local path, or personal workflow.
 
@@ -23,7 +23,7 @@ After the Registry release is visible:
 2. Install the pack and restart ComfyUI.
 3. The first-run connection screen opens automatically. Paste the key and select **Connect OpenRouter**. If the screen was dismissed, use **Add your API key** at the bottom-right of ComfyUI.
 
-If Manager or browser setup is unavailable, run the cross-platform fallback from the installed node folder:
+The Registry archive intentionally excludes `scripts/`; Manager users configure the key through the local first-run screen or **Add your API key** action. If browser setup is unavailable, download the latest GitHub release ZIP or clone the repository, then run the cross-platform fallback from that source folder:
 
 ```bash
 python3 scripts/quick_setup.py
@@ -35,7 +35,7 @@ On Windows, use:
 py scripts\quick_setup.py
 ```
 
-The fallback recognizes an existing Manager/custom_nodes installation and leaves its node files untouched; it runs the declared requirements through ComfyUI's Python and optionally configures the server-side credential.
+The fallback recognizes an existing Manager/custom_nodes installation and leaves its node files untouched; it runs the declared requirements through ComfyUI's Python and optionally configures the server-side credential. It is not shipped inside the lean Registry archive.
 
 ## Release verification command
 

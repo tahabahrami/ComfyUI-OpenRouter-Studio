@@ -11,7 +11,7 @@ body:
     id: version
     attributes:
       label: OpenRouter Studio version
-      placeholder: 0.2.0
+      placeholder: 0.3.0
     validations:
       required: true
   - type: input
@@ -29,7 +29,13 @@ body:
         - Image
         - Video
         - Resume Video
+        - Asset
         - Status
+        - Easy Studio Mode
+        - Model Explorer
+        - Techniques
+        - Job & Asset Center
+        - Image editor
         - Installation or first-run connection
     validations:
       required: true

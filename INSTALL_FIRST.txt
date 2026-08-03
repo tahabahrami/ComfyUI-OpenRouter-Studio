@@ -17,8 +17,9 @@ Installing this downloaded ZIP?
 After restart, the "One key. The whole studio." screen opens automatically.
 Paste your own OpenRouter API key and click Connect OpenRouter.
 
-Image and video nodes submit to OpenRouter when queued. Review the selected
-model and generation settings, then queue the workflow.
+Click Open Studio at the bottom-right for the beginner image/video workspace,
+model explorer, recipes, visual job history, reusable assets, and editor.
+Create queues only the new Studio branch. Open in Canvas never generates.
 
 Help and advanced installation options:
 https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio#installation

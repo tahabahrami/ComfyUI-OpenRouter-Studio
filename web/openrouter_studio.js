@@ -4,6 +4,7 @@ import {
   LEGACY_GENERATION_NODE_IDS,
   migrateLegacyGenerationWidgets,
 } from "./migrations.js";
+import { imagePromptPreflightError } from "./studio_logic.js";
 
 const EXTENSION_NAME = "OpenRouterStudio.Interface";
 const API_ROOT = "/openrouter_studio";
@@ -21,19 +22,62 @@ const studioState = {
   setupSaving: false,
 };
 
-function isStudioNode(node) {
-  const nodeId = String(
+function studioNodeId(node) {
+  return String(
     node?.comfyClass ??
       node?.type ??
       node?.constructor?.comfyClass ??
       node?.constructor?.nodeData?.name ??
       "",
   );
+}
+
+function isStudioNode(node) {
+  const nodeId = studioNodeId(node);
   const category = String(node?.constructor?.nodeData?.category ?? "");
   return (
     nodeId.startsWith("OpenRouterStudio") ||
     category.startsWith("OpenRouter Studio")
   );
+}
+
+function hasConnectedOutput(node) {
+  return (node?.outputs ?? []).some(
+    (output) =>
+      (Array.isArray(output?.links) &&
+        output.links.some((link) => link != null)) ||
+      output?.link != null,
+  );
+}
+
+function attachImagePromptGuard(node, widget) {
+  if (
+    studioNodeId(node) !== "OpenRouterStudioImage" ||
+    String(widget?.name) !== "model.prompt" ||
+    widget.__openRouterStudioPromptGuard
+  )
+    return;
+  widget.__openRouterStudioPromptGuard = true;
+  const previousBeforeQueued = widget.beforeQueued;
+  widget.beforeQueued = function beforeQueuedOpenRouterImage(context) {
+    previousBeforeQueued?.apply(this, arguments);
+    if (
+      context?.isPartialExecution ||
+      Number(node?.mode ?? 0) !== 0 ||
+      !hasConnectedOutput(node)
+    )
+      return;
+    const error = imagePromptPreflightError(this.value);
+    if (!error) return;
+    try {
+      app?.canvas?.selectNode?.(node, false);
+      app?.canvas?.centerOnNode?.(node);
+      node?.setDirtyCanvas?.(true, true);
+    } catch {
+      // Selection is only a visual aid; the actionable error still blocks submission.
+    }
+    throw new Error(error);
+  };
 }
 
 async function readJson(response) {
@@ -127,6 +171,7 @@ function friendlyWidgetLabel(name) {
     poll_interval_seconds: "poll interval · seconds",
     poll_timeout_seconds: "poll timeout · seconds",
     rerun_nonce: "intentional rerun nonce",
+    studio_reference_manifest: "Studio reference history · local only",
   };
   return exact[raw] ?? raw.replaceAll("_", " ");
 }
@@ -135,6 +180,7 @@ function polishStudioWidgets(node) {
   for (const widget of node?.widgets ?? []) {
     const label = friendlyWidgetLabel(widget?.name);
     if (label) widget.label = label;
+    attachImagePromptGuard(node, widget);
   }
   if (Array.isArray(node?.size)) node.size[0] = Math.max(node.size[0], 380);
   node?.setDirtyCanvas?.(true, true);

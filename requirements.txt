@@ -1,2 +1,3 @@
 resvg-py>=0.3,<0.4
+Pillow>=10.4,<13
 typing-extensions>=4.12
