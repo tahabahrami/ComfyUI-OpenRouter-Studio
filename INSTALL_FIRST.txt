@@ -1,0 +1,24 @@
+OPENROUTER STUDIO — EASY INSTALL
+================================
+
+Already using ComfyUI Manager?
+  Search Node Packs for "OpenRouter Studio", click Install, and restart ComfyUI.
+
+Installing this downloaded ZIP?
+
+  macOS
+    1. Double-click setup_mac.command.
+    2. Restart ComfyUI.
+
+  Windows
+    1. Double-click setup_windows.bat.
+    2. Restart ComfyUI.
+
+After restart, the "One key. The whole studio." screen opens automatically.
+Paste your own OpenRouter API key and click Connect OpenRouter.
+
+Saving a key creates no media and no charge. Every paid generation remains
+blocked until you explicitly enable its confirmation control inside the node.
+
+Help and advanced installation options:
+https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio#installation

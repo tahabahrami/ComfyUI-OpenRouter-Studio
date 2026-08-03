@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-labelledby="title description">
+  <title id="title">OpenRouter Studio icon</title>
+  <desc id="description">A luminous media portal with an image frame and play symbol.</desc>
+  <defs>
+    <linearGradient id="background" x1="48" y1="28" x2="342" y2="376" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172632"/>
+      <stop offset="0.58" stop-color="#0B1219"/>
+      <stop offset="1" stop-color="#070B10"/>
+    </linearGradient>
+    <linearGradient id="portal" x1="112" y1="105" x2="302" y2="291" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8ED7FF"/>
+      <stop offset="0.5" stop-color="#35B9C9"/>
+      <stop offset="1" stop-color="#F4B942"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.035"/>
+    </pattern>
+  </defs>
+  <rect x="8" y="8" width="384" height="384" rx="92" fill="url(#background)"/>
+  <rect x="8" y="8" width="384" height="384" rx="92" fill="url(#grid)"/>
+  <rect x="8.75" y="8.75" width="382.5" height="382.5" rx="91.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5"/>
+  <g filter="url(#glow)">
+    <rect x="83" y="91" width="234" height="218" rx="58" fill="#0E1821" stroke="url(#portal)" stroke-width="12"/>
+    <path d="M113 264L158 214L193 247L226 205L286 264H113Z" fill="#8ED7FF" fill-opacity="0.82"/>
+    <circle cx="153" cy="158" r="18" fill="#F4B942"/>
+    <path d="M207 144L274 184.5L207 225V144Z" fill="#F5F4EF"/>
+  </g>
+  <circle cx="83" cy="199" r="11" fill="#53D39A"/>
+  <circle cx="317" cy="199" r="11" fill="#F4B942"/>
+  <path d="M43 199H72M328 199H357" stroke="#B8BEC8" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openrouter-studio"
+version = "0.1.0"
+description = "Unofficial secure OpenRouter image and video generation for ComfyUI, with model-aware controls and resumable jobs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Taha Bahrami" }]
+maintainers = [{ name = "Taha Bahrami" }]
+dependencies = ["resvg-py>=0.3,<0.4", "typing-extensions>=4.12"]
+keywords = [
+    "comfyui",
+    "comfyui-custom-nodes",
+    "openrouter",
+    "image-generation",
+    "video-generation",
+    "generative-ai",
+    "byok",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics",
+]
+
+[project.urls]
+Homepage = "https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio"
+Repository = "https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio"
+Documentation = "https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio#readme"
+"Bug Tracker" = "https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio/issues"
+Changelog = "https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio/blob/main/CHANGELOG.md"
+OpenRouter = "https://openrouter.ai/"
+
+[tool.comfy]
+PublisherId = "tahabahrami"
+DisplayName = "OpenRouter Studio"
+Icon = "https://raw.githubusercontent.com/tahabahrami/ComfyUI-OpenRouter-Studio/main/assets/icon.svg"
+Banner = "https://raw.githubusercontent.com/tahabahrami/ComfyUI-OpenRouter-Studio/main/assets/banner.svg"
+requires-comfyui = ">=0.28.0"
+
+[tool.setuptools]
+packages = ["openrouter_studio"]

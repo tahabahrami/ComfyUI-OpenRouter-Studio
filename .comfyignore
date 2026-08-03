@@ -1,0 +1,26 @@
+# Development and local-only files excluded from Comfy Registry archives.
+tests/
+docs/REGISTRY_RELEASE.md
+.github/
+scripts/
+setup_mac.command
+setup_windows.bat
+INSTALL_FIRST.txt
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
+*.egg-info/
+.env
+.env.*
+credentials.json
+catalog_cache.json
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+*.zip

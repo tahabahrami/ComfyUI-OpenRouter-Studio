@@ -1,0 +1,6928 @@
+{
+  "fetched_at": "2026-08-03T17:21:56.829031+00:00",
+  "images": [
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1784827701,
+      "description": "Microsoft's MAI-Image-2.5 is a high-quality image generation model available via Azure AI Foundry. It produces photorealistic and artistic images from text prompts with support for various aspect ratios.",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [],
+            "pricing": [
+              {
+                "billable": "input_text",
+                "cost_usd": 5e-06,
+                "unit": "token"
+              },
+              {
+                "billable": "input_image",
+                "cost_usd": 8e-06,
+                "unit": "token"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 0.000108,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "Azure",
+            "provider_slug": "azure",
+            "provider_tag": "azure",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "16:9",
+                  "9:16",
+                  "3:2",
+                  "2:3",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "microsoft/mai-image-2.5-pro"
+      },
+      "endpoints": "/api/v1/images/models/microsoft/mai-image-2.5-pro/endpoints",
+      "id": "microsoft/mai-image-2.5-pro",
+      "name": "Microsoft: MAI-Image-2.5 Pro",
+      "provider_slugs": [
+        "azure"
+      ],
+      "provider_tags": [
+        "azure"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "3:2",
+            "2:3",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1784574931,
+      "description": "Krea 2 Large is Krea's high-capability image generation model, more than twice the size of Krea 2 Medium. Its lighter post-training gives images a rawer, more textured, and flexible character,...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "image_style_references",
+              "moodboards",
+              "styles",
+              "creativity",
+              "intensity",
+              "complexity",
+              "movement",
+              "strength"
+            ],
+            "pricing": [],
+            "provider_name": "Krea",
+            "provider_slug": "krea",
+            "provider_tag": "krea",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:2",
+                  "16:9",
+                  "4:5",
+                  "2:3",
+                  "9:16"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "1K"
+                ]
+              },
+              "seed": {
+                "type": "boolean"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "krea/krea-2-large"
+      },
+      "endpoints": "/api/v1/images/models/krea/krea-2-large/endpoints",
+      "id": "krea/krea-2-large",
+      "name": "Krea: Krea 2 Large",
+      "provider_slugs": [
+        "krea"
+      ],
+      "provider_tags": [
+        "krea"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:2",
+            "16:9",
+            "4:5",
+            "2:3",
+            "9:16"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K"
+          ]
+        },
+        "seed": {
+          "type": "boolean"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1784574928,
+      "description": "Krea 2 Medium is Krea's balanced, cost-efficient image generation model and a practical starting point for a broad range of use cases. Its extensive post-training supports stable, consistent generations, with...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "image_style_references",
+              "moodboards",
+              "styles",
+              "creativity",
+              "intensity",
+              "complexity",
+              "movement",
+              "strength"
+            ],
+            "pricing": [],
+            "provider_name": "Krea",
+            "provider_slug": "krea",
+            "provider_tag": "krea",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:2",
+                  "16:9",
+                  "4:5",
+                  "2:3",
+                  "9:16"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "1K"
+                ]
+              },
+              "seed": {
+                "type": "boolean"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "krea/krea-2-medium"
+      },
+      "endpoints": "/api/v1/images/models/krea/krea-2-medium/endpoints",
+      "id": "krea/krea-2-medium",
+      "name": "Krea: Krea 2 Medium",
+      "provider_slugs": [
+        "krea"
+      ],
+      "provider_tags": [
+        "krea"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:2",
+            "16:9",
+            "4:5",
+            "2:3",
+            "9:16"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K"
+          ]
+        },
+        "seed": {
+          "type": "boolean"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1784574923,
+      "description": "Krea 2 Medium Turbo is a distilled, speed-focused variant of Krea 2 Medium from Krea. It is designed for rapid iteration and graphic design exploration where fast generation is the...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "image_style_references",
+              "moodboards",
+              "styles",
+              "creativity",
+              "intensity",
+              "complexity",
+              "movement",
+              "strength"
+            ],
+            "pricing": [],
+            "provider_name": "Krea",
+            "provider_slug": "krea",
+            "provider_tag": "krea",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:2",
+                  "16:9",
+                  "4:5",
+                  "2:3",
+                  "9:16"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "1K"
+                ]
+              },
+              "seed": {
+                "type": "boolean"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "krea/krea-2-medium-turbo"
+      },
+      "endpoints": "/api/v1/images/models/krea/krea-2-medium-turbo/endpoints",
+      "id": "krea/krea-2-medium-turbo",
+      "name": "Krea: Krea 2 Medium Turbo",
+      "provider_slugs": [
+        "krea"
+      ],
+      "provider_tags": [
+        "krea"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:2",
+            "16:9",
+            "4:5",
+            "2:3",
+            "9:16"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K"
+          ]
+        },
+        "seed": {
+          "type": "boolean"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "image",
+          "text"
+        ],
+        "output_modalities": [
+          "image",
+          "text"
+        ]
+      },
+      "created": 1782837225,
+      "description": "Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) is Google's fastest, most cost-efficient Gemini image model, built for high-velocity developer pipelines and rapid-fire visual exploration. It delivers text-to-image generation...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "cachedContent"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 3e-05,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "Google Vertex",
+            "provider_slug": "google-vertex/global",
+            "provider_tag": "google-vertex/global",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "1:4",
+                  "1:8",
+                  "2:3",
+                  "3:2",
+                  "3:4",
+                  "4:1",
+                  "4:3",
+                  "4:5",
+                  "5:4",
+                  "8:1",
+                  "9:16",
+                  "16:9",
+                  "21:9"
+                ]
+              },
+              "input_references": {
+                "max": 14,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "1K"
+                ]
+              }
+            },
+            "supports_streaming": false
+          },
+          {
+            "allowed_passthrough_parameters": [
+              "cachedContent"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 3e-05,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "Google AI Studio",
+            "provider_slug": "google-ai-studio",
+            "provider_tag": "google-ai-studio",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "1:4",
+                  "1:8",
+                  "2:3",
+                  "3:2",
+                  "3:4",
+                  "4:1",
+                  "4:3",
+                  "4:5",
+                  "5:4",
+                  "8:1",
+                  "9:16",
+                  "16:9",
+                  "21:9"
+                ]
+              },
+              "input_references": {
+                "max": 14,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "1K"
+                ]
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "google/gemini-3.1-flash-lite-image"
+      },
+      "endpoints": "/api/v1/images/models/google/gemini-3.1-flash-lite-image/endpoints",
+      "id": "google/gemini-3.1-flash-lite-image",
+      "name": "Google: Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image)",
+      "provider_slugs": [
+        "google-vertex/global",
+        "google-ai-studio"
+      ],
+      "provider_tags": [
+        "google-vertex/global",
+        "google-ai-studio"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:4",
+            "1:8",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:1",
+            "4:3",
+            "4:5",
+            "5:4",
+            "8:1",
+            "9:16",
+            "16:9",
+            "21:9"
+          ]
+        },
+        "input_references": {
+          "max": 14,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K"
+          ]
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1782264714,
+      "description": "OpenAI's latest image generation model. Supports high-fidelity image generation and editing via the dedicated Images API.",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "moderation"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 3e-05,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "OpenAI",
+            "provider_slug": "openai",
+            "provider_tag": "openai",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "3:2",
+                  "2:3",
+                  "4:3",
+                  "3:4",
+                  "16:9",
+                  "9:16",
+                  "21:9",
+                  "auto"
+                ]
+              },
+              "background": {
+                "type": "enum",
+                "values": [
+                  "auto",
+                  "opaque"
+                ]
+              },
+              "input_references": {
+                "max": 16,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 10,
+                "min": 1,
+                "type": "range"
+              },
+              "output_compression": {
+                "max": 100,
+                "min": 0,
+                "type": "range"
+              },
+              "quality": {
+                "type": "enum",
+                "values": [
+                  "auto",
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              }
+            },
+            "supports_streaming": true
+          }
+        ],
+        "id": "openai/gpt-image-2"
+      },
+      "endpoints": "/api/v1/images/models/openai/gpt-image-2/endpoints",
+      "id": "openai/gpt-image-2",
+      "name": "OpenAI: GPT Image 2",
+      "provider_slugs": [
+        "openai"
+      ],
+      "provider_tags": [
+        "openai"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "3:2",
+            "2:3",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "21:9",
+            "auto"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "opaque"
+          ]
+        },
+        "input_references": {
+          "max": 16,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 10,
+          "min": 1,
+          "type": "range"
+        },
+        "output_compression": {
+          "max": 100,
+          "min": 0,
+          "type": "range"
+        },
+        "quality": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "supports_streaming": true
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1782264713,
+      "description": "A cost-efficient variant of GPT Image 1 for high-quality image generation at reduced latency and cost via OpenAI's dedicated Images API.",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "moderation"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 8e-06,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "OpenAI",
+            "provider_slug": "openai",
+            "provider_tag": "openai",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "3:2",
+                  "2:3",
+                  "auto"
+                ]
+              },
+              "background": {
+                "type": "enum",
+                "values": [
+                  "auto",
+                  "transparent",
+                  "opaque"
+                ]
+              },
+              "input_references": {
+                "max": 16,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 10,
+                "min": 1,
+                "type": "range"
+              },
+              "output_compression": {
+                "max": 100,
+                "min": 0,
+                "type": "range"
+              },
+              "quality": {
+                "type": "enum",
+                "values": [
+                  "auto",
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              }
+            },
+            "supports_streaming": true
+          }
+        ],
+        "id": "openai/gpt-image-1-mini"
+      },
+      "endpoints": "/api/v1/images/models/openai/gpt-image-1-mini/endpoints",
+      "id": "openai/gpt-image-1-mini",
+      "name": "OpenAI: GPT Image 1 Mini",
+      "provider_slugs": [
+        "openai"
+      ],
+      "provider_tags": [
+        "openai"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "3:2",
+            "2:3",
+            "auto"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "input_references": {
+          "max": 16,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 10,
+          "min": 1,
+          "type": "range"
+        },
+        "output_compression": {
+          "max": 100,
+          "min": 0,
+          "type": "range"
+        },
+        "quality": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "supports_streaming": true
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1782264713,
+      "description": "OpenAI's GPT Image 1 generates and edits images via the dedicated Images API. Features accurate text rendering, transparent backgrounds, and up to 16 reference images for edits.",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "moderation"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 4e-05,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "OpenAI",
+            "provider_slug": "openai",
+            "provider_tag": "openai",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "3:2",
+                  "2:3",
+                  "auto"
+                ]
+              },
+              "background": {
+                "type": "enum",
+                "values": [
+                  "auto",
+                  "transparent",
+                  "opaque"
+                ]
+              },
+              "input_references": {
+                "max": 16,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 10,
+                "min": 1,
+                "type": "range"
+              },
+              "output_compression": {
+                "max": 100,
+                "min": 0,
+                "type": "range"
+              },
+              "quality": {
+                "type": "enum",
+                "values": [
+                  "auto",
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              }
+            },
+            "supports_streaming": true
+          }
+        ],
+        "id": "openai/gpt-image-1"
+      },
+      "endpoints": "/api/v1/images/models/openai/gpt-image-1/endpoints",
+      "id": "openai/gpt-image-1",
+      "name": "OpenAI: GPT Image 1",
+      "provider_slugs": [
+        "openai"
+      ],
+      "provider_tags": [
+        "openai"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "3:2",
+            "2:3",
+            "auto"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "input_references": {
+          "max": 16,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 10,
+          "min": 1,
+          "type": "range"
+        },
+        "output_compression": {
+          "max": 100,
+          "min": 0,
+          "type": "range"
+        },
+        "quality": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "supports_streaming": true
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "image",
+          "text"
+        ],
+        "output_modalities": [
+          "image",
+          "text"
+        ]
+      },
+      "created": 1781754065,
+      "description": "Gemini 3.1 Flash Image, a.k.a. \"Nano Banana 2,\" is Google\u2019s latest state of the art image generation and editing model, delivering Pro-level visual quality at Flash speed. It combines advanced...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "cachedContent"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 6e-05,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "Google Vertex",
+            "provider_slug": "google-vertex/global",
+            "provider_tag": "google-vertex/global",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "1:4",
+                  "1:8",
+                  "2:3",
+                  "3:2",
+                  "3:4",
+                  "4:1",
+                  "4:3",
+                  "4:5",
+                  "5:4",
+                  "8:1",
+                  "9:16",
+                  "16:9",
+                  "21:9"
+                ]
+              },
+              "input_references": {
+                "max": 14,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "512",
+                  "1K",
+                  "2K",
+                  "4K"
+                ]
+              }
+            },
+            "supports_streaming": false
+          },
+          {
+            "allowed_passthrough_parameters": [
+              "cachedContent"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 6e-05,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "Google AI Studio",
+            "provider_slug": "google-ai-studio",
+            "provider_tag": "google-ai-studio",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "1:4",
+                  "1:8",
+                  "2:3",
+                  "3:2",
+                  "3:4",
+                  "4:1",
+                  "4:3",
+                  "4:5",
+                  "5:4",
+                  "8:1",
+                  "9:16",
+                  "16:9",
+                  "21:9"
+                ]
+              },
+              "input_references": {
+                "max": 14,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "512",
+                  "1K",
+                  "2K",
+                  "4K"
+                ]
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "google/gemini-3.1-flash-image"
+      },
+      "endpoints": "/api/v1/images/models/google/gemini-3.1-flash-image/endpoints",
+      "id": "google/gemini-3.1-flash-image",
+      "name": "Google: Nano Banana 2 (Gemini 3.1 Flash Image)",
+      "provider_slugs": [
+        "google-vertex/global",
+        "google-ai-studio"
+      ],
+      "provider_tags": [
+        "google-vertex/global",
+        "google-ai-studio"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:4",
+            "1:8",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:1",
+            "4:3",
+            "4:5",
+            "5:4",
+            "8:1",
+            "9:16",
+            "16:9",
+            "21:9"
+          ]
+        },
+        "input_references": {
+          "max": 14,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "512",
+            "1K",
+            "2K",
+            "4K"
+          ]
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "image",
+          "text"
+        ],
+        "output_modalities": [
+          "image",
+          "text"
+        ]
+      },
+      "created": 1781754054,
+      "description": "Nano Banana Pro is Google\u2019s most advanced image-generation and editing model, built on Gemini 3 Pro. It extends the original Nano Banana with significantly improved multimodal reasoning, real-world grounding, and...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "cachedContent"
+            ],
+            "pricing": [
+              {
+                "billable": "input_image",
+                "cost_usd": 2e-06,
+                "unit": "token"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 0.00012,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "Google Vertex",
+            "provider_slug": "google-vertex/global",
+            "provider_tag": "google-vertex/global",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "2:3",
+                  "3:2",
+                  "3:4",
+                  "4:3",
+                  "4:5",
+                  "5:4",
+                  "9:16",
+                  "16:9",
+                  "21:9"
+                ]
+              },
+              "input_references": {
+                "max": 14,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "1K",
+                  "2K"
+                ]
+              }
+            },
+            "supports_streaming": false
+          },
+          {
+            "allowed_passthrough_parameters": [
+              "cachedContent"
+            ],
+            "pricing": [
+              {
+                "billable": "input_image",
+                "cost_usd": 2e-06,
+                "unit": "token"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 0.00012,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "Google AI Studio",
+            "provider_slug": "google-ai-studio/global",
+            "provider_tag": "google-ai-studio/global",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "2:3",
+                  "3:2",
+                  "3:4",
+                  "4:3",
+                  "4:5",
+                  "5:4",
+                  "9:16",
+                  "16:9",
+                  "21:9"
+                ]
+              },
+              "input_references": {
+                "max": 14,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "1K",
+                  "2K",
+                  "4K"
+                ]
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "google/gemini-3-pro-image"
+      },
+      "endpoints": "/api/v1/images/models/google/gemini-3-pro-image/endpoints",
+      "id": "google/gemini-3-pro-image",
+      "name": "Google: Nano Banana Pro (Gemini 3 Pro Image)",
+      "provider_slugs": [
+        "google-vertex/global",
+        "google-ai-studio/global"
+      ],
+      "provider_tags": [
+        "google-vertex/global",
+        "google-ai-studio/global"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "21:9"
+          ]
+        },
+        "input_references": {
+          "max": 14,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K",
+            "4K"
+          ]
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1780584991,
+      "description": "Riverflow V2.5 Pro is the most powerful variant of Sourceful's Riverflow 2.5 lineup, best for top-tier control and quality-sensitive outputs. The Riverflow 2.5 series is a unified text-to-image and image-to-image...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "font_inputs"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.13,
+                "unit": "image"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 0.15,
+                "unit": "image",
+                "variant": "2k"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 0.17,
+                "unit": "image",
+                "variant": "4k"
+              }
+            ],
+            "provider_name": "Sourceful",
+            "provider_slug": "sourceful",
+            "provider_tag": "sourceful",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "16:9",
+                  "9:16",
+                  "21:9",
+                  "auto"
+                ]
+              },
+              "background": {
+                "type": "enum",
+                "values": [
+                  "auto",
+                  "transparent",
+                  "opaque"
+                ]
+              },
+              "input_references": {
+                "max": 10,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "output_format": {
+                "type": "enum",
+                "values": [
+                  "png",
+                  "jpeg",
+                  "webp"
+                ]
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "1K",
+                  "2K",
+                  "4K"
+                ]
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "sourceful/riverflow-v2.5-pro"
+      },
+      "endpoints": "/api/v1/images/models/sourceful/riverflow-v2.5-pro/endpoints",
+      "id": "sourceful/riverflow-v2.5-pro",
+      "name": "Sourceful: Riverflow V2.5 Pro",
+      "provider_slugs": [
+        "sourceful"
+      ],
+      "provider_tags": [
+        "sourceful"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "16:9",
+            "9:16",
+            "21:9",
+            "auto"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "input_references": {
+          "max": 10,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg",
+            "webp"
+          ]
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K",
+            "4K"
+          ]
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1780584983,
+      "description": "Riverflow V2.5 Fast is the speed-optimized variant of Sourceful's Riverflow 2.5 lineup, best for production deployments and latency-critical workflows. The Riverflow 2.5 series is a unified text-to-image and image-to-image family...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "font_inputs"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.019,
+                "unit": "image"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 0.021,
+                "unit": "image",
+                "variant": "2k"
+              }
+            ],
+            "provider_name": "Sourceful",
+            "provider_slug": "sourceful",
+            "provider_tag": "sourceful",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "16:9",
+                  "9:16",
+                  "21:9",
+                  "auto"
+                ]
+              },
+              "background": {
+                "type": "enum",
+                "values": [
+                  "auto",
+                  "transparent",
+                  "opaque"
+                ]
+              },
+              "input_references": {
+                "max": 4,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "output_format": {
+                "type": "enum",
+                "values": [
+                  "jpeg"
+                ]
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "1K",
+                  "2K"
+                ]
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "sourceful/riverflow-v2.5-fast"
+      },
+      "endpoints": "/api/v1/images/models/sourceful/riverflow-v2.5-fast/endpoints",
+      "id": "sourceful/riverflow-v2.5-fast",
+      "name": "Sourceful: Riverflow V2.5 Fast",
+      "provider_slugs": [
+        "sourceful"
+      ],
+      "provider_tags": [
+        "sourceful"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "16:9",
+            "9:16",
+            "21:9",
+            "auto"
+          ]
+        },
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "input_references": {
+          "max": 4,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "jpeg"
+          ]
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K"
+          ]
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1780424896,
+      "description": "Microsoft's MAI-Image-2.5 is a high-quality image generation model available via Azure AI Foundry. It produces photorealistic and artistic images from text prompts with support for various aspect ratios.",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [],
+            "pricing": [
+              {
+                "billable": "input_text",
+                "cost_usd": 5e-06,
+                "unit": "token"
+              },
+              {
+                "billable": "input_image",
+                "cost_usd": 8e-06,
+                "unit": "token"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 4.7e-05,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "Azure",
+            "provider_slug": "azure",
+            "provider_tag": "azure",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "16:9",
+                  "9:16",
+                  "3:2",
+                  "2:3",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "microsoft/mai-image-2.5"
+      },
+      "endpoints": "/api/v1/images/models/microsoft/mai-image-2.5/endpoints",
+      "id": "microsoft/mai-image-2.5",
+      "name": "Microsoft: MAI-Image-2.5",
+      "provider_slugs": [
+        "azure"
+      ],
+      "provider_tags": [
+        "azure"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "3:2",
+            "2:3",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1779117584,
+      "description": "Grok Imagine Image Quality is xAI's fast, high-fidelity image generation and editing model. It accepts text prompts and optional reference images, producing photorealistic outputs at 1K or 2K across a...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [],
+            "pricing": [
+              {
+                "billable": "input_image",
+                "cost_usd": 0.01,
+                "unit": "image"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 0.05,
+                "unit": "image",
+                "variant": "1k"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 0.07,
+                "unit": "image",
+                "variant": "2k"
+              }
+            ],
+            "provider_name": "xAI",
+            "provider_slug": "xai",
+            "provider_tag": "xai",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "3:4",
+                  "4:3",
+                  "9:16",
+                  "16:9",
+                  "2:3",
+                  "3:2",
+                  "9:19.5",
+                  "19.5:9",
+                  "9:20",
+                  "20:9",
+                  "1:2",
+                  "2:1",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 3,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "1K",
+                  "2K"
+                ]
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "x-ai/grok-imagine-image-quality"
+      },
+      "endpoints": "/api/v1/images/models/x-ai/grok-imagine-image-quality/endpoints",
+      "id": "x-ai/grok-imagine-image-quality",
+      "name": "xAI: Grok Imagine Image Quality",
+      "provider_slugs": [
+        "xai"
+      ],
+      "provider_tags": [
+        "xai"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "3:4",
+            "4:3",
+            "9:16",
+            "16:9",
+            "2:3",
+            "3:2",
+            "9:19.5",
+            "19.5:9",
+            "9:20",
+            "20:9",
+            "1:2",
+            "2:1",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 3,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K"
+          ]
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1778707395,
+      "description": "Recraft V4.1 Pro Vector is the vector (SVG) variant of Recraft V4.1 Pro, tuned for high aesthetics. It supports text and image inputs and produces higher-resolution SVG image output across...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "style",
+              "controls",
+              "text_layout"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.3,
+                "unit": "image"
+              }
+            ],
+            "provider_name": "Recraft",
+            "provider_slug": "recraft",
+            "provider_tag": "recraft",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "16:9",
+                  "9:16",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 6,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "recraft/recraft-v4.1-pro-vector"
+      },
+      "endpoints": "/api/v1/images/models/recraft/recraft-v4.1-pro-vector/endpoints",
+      "id": "recraft/recraft-v4.1-pro-vector",
+      "name": "Recraft: Recraft V4.1 Pro Vector",
+      "provider_slugs": [
+        "recraft"
+      ],
+      "provider_tags": [
+        "recraft"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 6,
+          "min": 1,
+          "type": "range"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1778707392,
+      "description": "Recraft V4.1 Vector is the vector (SVG) variant of Recraft V4.1, tuned for high aesthetics. It supports text and image inputs and produces SVG image output across multiple aspect ratios,...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "style",
+              "controls",
+              "text_layout"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.08,
+                "unit": "image"
+              }
+            ],
+            "provider_name": "Recraft",
+            "provider_slug": "recraft",
+            "provider_tag": "recraft",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "16:9",
+                  "9:16",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 6,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "recraft/recraft-v4.1-vector"
+      },
+      "endpoints": "/api/v1/images/models/recraft/recraft-v4.1-vector/endpoints",
+      "id": "recraft/recraft-v4.1-vector",
+      "name": "Recraft: Recraft V4.1 Vector",
+      "provider_slugs": [
+        "recraft"
+      ],
+      "provider_tags": [
+        "recraft"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 6,
+          "min": 1,
+          "type": "range"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1778707389,
+      "description": "Recraft V4.1 Utility Pro is a general-purpose image generation model from Recraft. It supports text and image inputs with image output at ~2K resolution across multiple aspect ratios \u2014 double...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "style",
+              "controls",
+              "text_layout"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.21,
+                "unit": "image"
+              }
+            ],
+            "provider_name": "Recraft",
+            "provider_slug": "recraft",
+            "provider_tag": "recraft",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "16:9",
+                  "9:16",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 6,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "recraft/recraft-v4.1-utility-pro"
+      },
+      "endpoints": "/api/v1/images/models/recraft/recraft-v4.1-utility-pro/endpoints",
+      "id": "recraft/recraft-v4.1-utility-pro",
+      "name": "Recraft: Recraft V4.1 Utility Pro",
+      "provider_slugs": [
+        "recraft"
+      ],
+      "provider_tags": [
+        "recraft"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 6,
+          "min": 1,
+          "type": "range"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1778707387,
+      "description": "Recraft V4.1 Utility is a general-purpose image generation model from Recraft. It supports text and image inputs with image output at ~1K resolution across multiple aspect ratios, with typical generation...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "style",
+              "controls",
+              "text_layout"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.035,
+                "unit": "image"
+              }
+            ],
+            "provider_name": "Recraft",
+            "provider_slug": "recraft",
+            "provider_tag": "recraft",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "16:9",
+                  "9:16",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 6,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "recraft/recraft-v4.1-utility"
+      },
+      "endpoints": "/api/v1/images/models/recraft/recraft-v4.1-utility/endpoints",
+      "id": "recraft/recraft-v4.1-utility",
+      "name": "Recraft: Recraft V4.1 Utility",
+      "provider_slugs": [
+        "recraft"
+      ],
+      "provider_tags": [
+        "recraft"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 6,
+          "min": 1,
+          "type": "range"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1778707384,
+      "description": "Recraft V4.1 Pro is an image generation model from Recraft tuned for high aesthetics. It supports text and image inputs with image output at ~2K resolution across multiple aspect ratios...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "style",
+              "controls",
+              "text_layout"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.21,
+                "unit": "image"
+              }
+            ],
+            "provider_name": "Recraft",
+            "provider_slug": "recraft",
+            "provider_tag": "recraft",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "16:9",
+                  "9:16",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 6,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "recraft/recraft-v4.1-pro"
+      },
+      "endpoints": "/api/v1/images/models/recraft/recraft-v4.1-pro/endpoints",
+      "id": "recraft/recraft-v4.1-pro",
+      "name": "Recraft: Recraft V4.1 Pro",
+      "provider_slugs": [
+        "recraft"
+      ],
+      "provider_tags": [
+        "recraft"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 6,
+          "min": 1,
+          "type": "range"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1778707381,
+      "description": "Recraft V4.1 is an image generation model from Recraft tuned for high aesthetics. It supports text and image inputs with image output at ~1K resolution across multiple aspect ratios, with...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "style",
+              "controls",
+              "text_layout"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.035,
+                "unit": "image"
+              }
+            ],
+            "provider_name": "Recraft",
+            "provider_slug": "recraft",
+            "provider_tag": "recraft",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "16:9",
+                  "9:16",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 6,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "recraft/recraft-v4.1"
+      },
+      "endpoints": "/api/v1/images/models/recraft/recraft-v4.1/endpoints",
+      "id": "recraft/recraft-v4.1",
+      "name": "Recraft: Recraft V4.1",
+      "provider_slugs": [
+        "recraft"
+      ],
+      "provider_tags": [
+        "recraft"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 6,
+          "min": 1,
+          "type": "range"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1778707334,
+      "description": "Recraft V4 Pro Vector is the vector (SVG) variant of Recraft V4 Pro. It supports text and image inputs and produces vector image output across multiple aspect ratios at the...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "style",
+              "controls",
+              "text_layout"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.3,
+                "unit": "image"
+              }
+            ],
+            "provider_name": "Recraft",
+            "provider_slug": "recraft",
+            "provider_tag": "recraft",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "16:9",
+                  "9:16",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 6,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "recraft/recraft-v4-pro-vector"
+      },
+      "endpoints": "/api/v1/images/models/recraft/recraft-v4-pro-vector/endpoints",
+      "id": "recraft/recraft-v4-pro-vector",
+      "name": "Recraft: Recraft V4 Pro Vector",
+      "provider_slugs": [
+        "recraft"
+      ],
+      "provider_tags": [
+        "recraft"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 6,
+          "min": 1,
+          "type": "range"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1778707333,
+      "description": "Recraft V4 Vector is the vector (SVG) variant of Recraft V4. It supports text and image inputs and produces vector image output across multiple aspect ratios. Compared to the raster...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "style",
+              "controls",
+              "text_layout"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.08,
+                "unit": "image"
+              }
+            ],
+            "provider_name": "Recraft",
+            "provider_slug": "recraft",
+            "provider_tag": "recraft",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "16:9",
+                  "9:16",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 6,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "recraft/recraft-v4-vector"
+      },
+      "endpoints": "/api/v1/images/models/recraft/recraft-v4-vector/endpoints",
+      "id": "recraft/recraft-v4-vector",
+      "name": "Recraft: Recraft V4 Vector",
+      "provider_slugs": [
+        "recraft"
+      ],
+      "provider_tags": [
+        "recraft"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 6,
+          "min": 1,
+          "type": "range"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1778185441,
+      "description": "Recraft V4 Pro is an image generation model from Recraft. It supports text and image inputs with image output at ~2K resolution across multiple aspect ratios, double the resolution of...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "style",
+              "controls",
+              "text_layout"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.25,
+                "unit": "image"
+              }
+            ],
+            "provider_name": "Recraft",
+            "provider_slug": "recraft",
+            "provider_tag": "recraft",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "16:9",
+                  "9:16",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 6,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "recraft/recraft-v4-pro"
+      },
+      "endpoints": "/api/v1/images/models/recraft/recraft-v4-pro/endpoints",
+      "id": "recraft/recraft-v4-pro",
+      "name": "Recraft: Recraft V4 Pro",
+      "provider_slugs": [
+        "recraft"
+      ],
+      "provider_tags": [
+        "recraft"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 6,
+          "min": 1,
+          "type": "range"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1778185437,
+      "description": "Recraft V4 is an image generation model from Recraft. It supports text and image inputs with image output at ~1K resolution across multiple aspect ratios. It delivers stronger compositional judgment,...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "style",
+              "controls",
+              "text_layout"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.04,
+                "unit": "image"
+              }
+            ],
+            "provider_name": "Recraft",
+            "provider_slug": "recraft",
+            "provider_tag": "recraft",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "16:9",
+                  "9:16",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 6,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "recraft/recraft-v4"
+      },
+      "endpoints": "/api/v1/images/models/recraft/recraft-v4/endpoints",
+      "id": "recraft/recraft-v4",
+      "name": "Recraft: Recraft V4",
+      "provider_slugs": [
+        "recraft"
+      ],
+      "provider_tags": [
+        "recraft"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 6,
+          "min": 1,
+          "type": "range"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1778185433,
+      "description": "Recraft V3 is an image generation model from Recraft. It supports text and image inputs with image output at ~1K resolution across multiple aspect ratios. Supports the following `image_config` parameters:...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "style",
+              "controls",
+              "text_layout"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.04,
+                "unit": "image"
+              }
+            ],
+            "provider_name": "Recraft",
+            "provider_slug": "recraft",
+            "provider_tag": "recraft",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "16:9",
+                  "9:16",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 1,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 6,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "recraft/recraft-v3"
+      },
+      "endpoints": "/api/v1/images/models/recraft/recraft-v3/endpoints",
+      "id": "recraft/recraft-v3",
+      "name": "Recraft: Recraft V3",
+      "provider_slugs": [
+        "recraft"
+      ],
+      "provider_tags": [
+        "recraft"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "16:9",
+            "9:16",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 1,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 6,
+          "min": 1,
+          "type": "range"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "image",
+          "text",
+          "file"
+        ],
+        "output_modalities": [
+          "image",
+          "text"
+        ]
+      },
+      "created": 1776797528,
+      "description": "[GPT-5.4](https://openrouter.ai/openai/gpt-5.4) Image 2 combines OpenAI's GPT-5.4 model with state-of-the-art image generation capabilities from GPT Image 2. It enables rich multimodal workflows, allowing users to seamlessly move between reasoning, coding, and...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "moderation"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 3e-05,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "OpenAI",
+            "provider_slug": "openai",
+            "provider_tag": "openai",
+            "supported_parameters": {
+              "background": {
+                "type": "enum",
+                "values": [
+                  "auto",
+                  "opaque"
+                ]
+              },
+              "input_references": {
+                "max": 16,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 10,
+                "min": 1,
+                "type": "range"
+              },
+              "output_compression": {
+                "max": 100,
+                "min": 0,
+                "type": "range"
+              },
+              "quality": {
+                "type": "enum",
+                "values": [
+                  "auto",
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              }
+            },
+            "supports_streaming": true
+          }
+        ],
+        "id": "openai/gpt-5.4-image-2"
+      },
+      "endpoints": "/api/v1/images/models/openai/gpt-5.4-image-2/endpoints",
+      "id": "openai/gpt-5.4-image-2",
+      "name": "OpenAI: GPT-5.4 Image 2",
+      "provider_slugs": [
+        "openai"
+      ],
+      "provider_tags": [
+        "openai"
+      ],
+      "supported_parameters": {
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "opaque"
+          ]
+        },
+        "input_references": {
+          "max": 16,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 10,
+          "min": 1,
+          "type": "range"
+        },
+        "output_compression": {
+          "max": 100,
+          "min": 0,
+          "type": "range"
+        },
+        "quality": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "supports_streaming": true
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "image",
+          "text"
+        ],
+        "output_modalities": [
+          "image",
+          "text"
+        ]
+      },
+      "created": 1772119558,
+      "description": "Gemini 3.1 Flash Image Preview, a.k.a. \"Nano Banana 2,\" is Google\u2019s latest state of the art image generation and editing model, delivering Pro-level visual quality at Flash speed. It combines...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "cachedContent"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 6e-05,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "Google AI Studio",
+            "provider_slug": "google-ai-studio",
+            "provider_tag": "google-ai-studio",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "1:4",
+                  "1:8",
+                  "2:3",
+                  "3:2",
+                  "3:4",
+                  "4:1",
+                  "4:3",
+                  "4:5",
+                  "5:4",
+                  "8:1",
+                  "9:16",
+                  "16:9",
+                  "21:9"
+                ]
+              },
+              "input_references": {
+                "max": 14,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "512",
+                  "1K",
+                  "2K",
+                  "4K"
+                ]
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "google/gemini-3.1-flash-image-preview"
+      },
+      "endpoints": "/api/v1/images/models/google/gemini-3.1-flash-image-preview/endpoints",
+      "id": "google/gemini-3.1-flash-image-preview",
+      "name": "Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
+      "provider_slugs": [
+        "google-ai-studio"
+      ],
+      "provider_tags": [
+        "google-ai-studio"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:4",
+            "1:8",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:1",
+            "4:3",
+            "4:5",
+            "5:4",
+            "8:1",
+            "9:16",
+            "16:9",
+            "21:9"
+          ]
+        },
+        "input_references": {
+          "max": 14,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "512",
+            "1K",
+            "2K",
+            "4K"
+          ]
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1770051427,
+      "description": "Riverflow V2 Pro is the most powerful variant of Sourceful's Riverflow 2.0 lineup, best for top-tier control and perfect text rendering. The Riverflow 2.0 series represents SOTA performance on image...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "font_inputs"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.15,
+                "unit": "image"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 0.15,
+                "unit": "image",
+                "variant": "2k"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 0.33,
+                "unit": "image",
+                "variant": "4k"
+              },
+              {
+                "billable": "input_font",
+                "cost_usd": 0.03,
+                "unit": "image"
+              },
+              {
+                "billable": "input_reference",
+                "cost_usd": 0.2,
+                "unit": "image"
+              }
+            ],
+            "provider_name": "Sourceful",
+            "provider_slug": "sourceful",
+            "provider_tag": "sourceful",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "16:9",
+                  "9:16",
+                  "21:9",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 10,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "1K",
+                  "2K",
+                  "4K"
+                ]
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "sourceful/riverflow-v2-pro"
+      },
+      "endpoints": "/api/v1/images/models/sourceful/riverflow-v2-pro/endpoints",
+      "id": "sourceful/riverflow-v2-pro",
+      "name": "Sourceful: Riverflow V2 Pro",
+      "provider_slugs": [
+        "sourceful"
+      ],
+      "provider_tags": [
+        "sourceful"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "16:9",
+            "9:16",
+            "21:9",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 10,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K",
+            "4K"
+          ]
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1770051423,
+      "description": "Riverflow V2 Fast is the fastest variant of Sourceful's Riverflow 2.0 lineup, best for production deployments and latency-critical workflows. The Riverflow 2.0 series represents SOTA performance on image generation and...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "font_inputs"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.02,
+                "unit": "image"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 0.04,
+                "unit": "image",
+                "variant": "2k"
+              },
+              {
+                "billable": "input_font",
+                "cost_usd": 0.03,
+                "unit": "image"
+              },
+              {
+                "billable": "input_reference",
+                "cost_usd": 0.2,
+                "unit": "image"
+              }
+            ],
+            "provider_name": "Sourceful",
+            "provider_slug": "sourceful",
+            "provider_tag": "sourceful",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "16:9",
+                  "9:16",
+                  "21:9",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 4,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "1K",
+                  "2K",
+                  "4K"
+                ]
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "sourceful/riverflow-v2-fast"
+      },
+      "endpoints": "/api/v1/images/models/sourceful/riverflow-v2-fast/endpoints",
+      "id": "sourceful/riverflow-v2-fast",
+      "name": "Sourceful: Riverflow V2 Fast",
+      "provider_slugs": [
+        "sourceful"
+      ],
+      "provider_tags": [
+        "sourceful"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "16:9",
+            "9:16",
+            "21:9",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 4,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K",
+            "4K"
+          ]
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1768429228,
+      "description": "FLUX.2 [klein] 4B is the fastest and most cost-effective model in the FLUX.2 family, optimized for high-throughput use cases while maintaining excellent image quality. Pricing is based on the output...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "steps",
+              "guidance",
+              "safety_tolerance"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.014,
+                "unit": "megapixel"
+              }
+            ],
+            "provider_name": "Black Forest Labs",
+            "provider_slug": "black-forest-labs",
+            "provider_tag": "black-forest-labs",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "16:9",
+                  "9:16",
+                  "21:9",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 4,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "output_format": {
+                "type": "enum",
+                "values": [
+                  "png",
+                  "jpeg"
+                ]
+              },
+              "seed": {
+                "type": "boolean"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "black-forest-labs/flux.2-klein-4b"
+      },
+      "endpoints": "/api/v1/images/models/black-forest-labs/flux.2-klein-4b/endpoints",
+      "id": "black-forest-labs/flux.2-klein-4b",
+      "name": "Black Forest Labs: FLUX.2 Klein 4B",
+      "provider_slugs": [
+        "black-forest-labs"
+      ],
+      "provider_tags": [
+        "black-forest-labs"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "16:9",
+            "9:16",
+            "21:9",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 4,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg"
+          ]
+        },
+        "seed": {
+          "type": "boolean"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "image",
+          "text"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1766519506,
+      "description": "Seedream 4.5 is the latest in-house image generation model developed by ByteDance. Compared with Seedream 4.0, it delivers comprehensive improvements, especially in editing consistency, including better preservation of subject details,...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.04,
+                "unit": "image"
+              }
+            ],
+            "provider_name": "Seed",
+            "provider_slug": "seed",
+            "provider_tag": "seed",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "1:2",
+                  "2:1",
+                  "2:3",
+                  "3:2",
+                  "3:4",
+                  "4:3",
+                  "4:5",
+                  "5:4",
+                  "9:16",
+                  "16:9",
+                  "9:19.5",
+                  "19.5:9",
+                  "9:20",
+                  "20:9",
+                  "9:21",
+                  "21:9",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 14,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 10,
+                "min": 1,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "1K",
+                  "2K",
+                  "4K"
+                ]
+              },
+              "seed": {
+                "type": "boolean"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "bytedance-seed/seedream-4.5"
+      },
+      "endpoints": "/api/v1/images/models/bytedance-seed/seedream-4.5/endpoints",
+      "id": "bytedance-seed/seedream-4.5",
+      "name": "ByteDance Seed: Seedream 4.5",
+      "provider_slugs": [
+        "seed"
+      ],
+      "provider_tags": [
+        "seed"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "1:2",
+            "2:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "9:19.5",
+            "19.5:9",
+            "9:20",
+            "20:9",
+            "9:21",
+            "21:9",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 14,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 10,
+          "min": 1,
+          "type": "range"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K",
+            "4K"
+          ]
+        },
+        "seed": {
+          "type": "boolean"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1765857570,
+      "description": "FLUX.2 [max] is the new top-tier image model from Black Forest Labs, pushing image quality, prompt understanding, and editing consistency to the highest level yet. Pricing is as follows, [per...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "steps",
+              "guidance",
+              "safety_tolerance"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.07,
+                "unit": "megapixel"
+              }
+            ],
+            "provider_name": "Black Forest Labs",
+            "provider_slug": "black-forest-labs/us-3",
+            "provider_tag": "black-forest-labs/us-3",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "16:9",
+                  "9:16",
+                  "21:9",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 8,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "output_format": {
+                "type": "enum",
+                "values": [
+                  "png",
+                  "jpeg"
+                ]
+              },
+              "seed": {
+                "type": "boolean"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "black-forest-labs/flux.2-max"
+      },
+      "endpoints": "/api/v1/images/models/black-forest-labs/flux.2-max/endpoints",
+      "id": "black-forest-labs/flux.2-max",
+      "name": "Black Forest Labs: FLUX.2 Max",
+      "provider_slugs": [
+        "black-forest-labs/us-3"
+      ],
+      "provider_tags": [
+        "black-forest-labs/us-3"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "16:9",
+            "9:16",
+            "21:9",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 8,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg"
+          ]
+        },
+        "seed": {
+          "type": "boolean"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1764045987,
+      "description": "FLUX.2 [flex] excels at rendering complex text, typography, and fine details, and supports multi-reference editing in the same unified architecture. Pricing is as follows, [per the docs](https://bfl.ai/pricing?category=flux.2): We charge $0.06...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "steps",
+              "guidance",
+              "safety_tolerance"
+            ],
+            "pricing": [
+              {
+                "billable": "input_image",
+                "cost_usd": 0.06,
+                "unit": "megapixel"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 0.06,
+                "unit": "megapixel"
+              }
+            ],
+            "provider_name": "Black Forest Labs",
+            "provider_slug": "black-forest-labs/us-3",
+            "provider_tag": "black-forest-labs/us-3",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "16:9",
+                  "9:16",
+                  "21:9",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 8,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "output_format": {
+                "type": "enum",
+                "values": [
+                  "png",
+                  "jpeg"
+                ]
+              },
+              "seed": {
+                "type": "boolean"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "black-forest-labs/flux.2-flex"
+      },
+      "endpoints": "/api/v1/images/models/black-forest-labs/flux.2-flex/endpoints",
+      "id": "black-forest-labs/flux.2-flex",
+      "name": "Black Forest Labs: FLUX.2 Flex",
+      "provider_slugs": [
+        "black-forest-labs/us-3"
+      ],
+      "provider_tags": [
+        "black-forest-labs/us-3"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "16:9",
+            "9:16",
+            "21:9",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 8,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg"
+          ]
+        },
+        "seed": {
+          "type": "boolean"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "output_modalities": [
+          "image"
+        ]
+      },
+      "created": 1764030274,
+      "description": "A high-end image generation and editing model focused on frontier-level visual quality and reliability. It delivers strong prompt adherence, stable lighting, sharp textures, and consistent character/style reproduction across multi-reference inputs....",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "steps",
+              "guidance",
+              "safety_tolerance"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 0.03,
+                "unit": "megapixel"
+              }
+            ],
+            "provider_name": "Black Forest Labs",
+            "provider_slug": "black-forest-labs",
+            "provider_tag": "black-forest-labs",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "3:2",
+                  "2:3",
+                  "16:9",
+                  "9:16",
+                  "21:9",
+                  "auto"
+                ]
+              },
+              "input_references": {
+                "max": 8,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "output_format": {
+                "type": "enum",
+                "values": [
+                  "png",
+                  "jpeg"
+                ]
+              },
+              "seed": {
+                "type": "boolean"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "black-forest-labs/flux.2-pro"
+      },
+      "endpoints": "/api/v1/images/models/black-forest-labs/flux.2-pro/endpoints",
+      "id": "black-forest-labs/flux.2-pro",
+      "name": "Black Forest Labs: FLUX.2 Pro",
+      "provider_slugs": [
+        "black-forest-labs"
+      ],
+      "provider_tags": [
+        "black-forest-labs"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "4:3",
+            "3:4",
+            "3:2",
+            "2:3",
+            "16:9",
+            "9:16",
+            "21:9",
+            "auto"
+          ]
+        },
+        "input_references": {
+          "max": 8,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        },
+        "output_format": {
+          "type": "enum",
+          "values": [
+            "png",
+            "jpeg"
+          ]
+        },
+        "seed": {
+          "type": "boolean"
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "image",
+          "text"
+        ],
+        "output_modalities": [
+          "image",
+          "text"
+        ]
+      },
+      "created": 1763653797,
+      "description": "Nano Banana Pro is Google\u2019s most advanced image-generation and editing model, built on Gemini 3 Pro. It extends the original Nano Banana with significantly improved multimodal reasoning, real-world grounding, and...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "cachedContent"
+            ],
+            "pricing": [
+              {
+                "billable": "input_image",
+                "cost_usd": 2e-06,
+                "unit": "token"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 0.00012,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "Google AI Studio",
+            "provider_slug": "google-ai-studio/global",
+            "provider_tag": "google-ai-studio/global",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "2:3",
+                  "3:2",
+                  "3:4",
+                  "4:3",
+                  "4:5",
+                  "5:4",
+                  "9:16",
+                  "16:9",
+                  "21:9"
+                ]
+              },
+              "input_references": {
+                "max": 14,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              },
+              "resolution": {
+                "type": "enum",
+                "values": [
+                  "1K",
+                  "2K",
+                  "4K"
+                ]
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "google/gemini-3-pro-image-preview"
+      },
+      "endpoints": "/api/v1/images/models/google/gemini-3-pro-image-preview/endpoints",
+      "id": "google/gemini-3-pro-image-preview",
+      "name": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview)",
+      "provider_slugs": [
+        "google-ai-studio/global"
+      ],
+      "provider_tags": [
+        "google-ai-studio/global"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "21:9"
+          ]
+        },
+        "input_references": {
+          "max": 14,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        },
+        "resolution": {
+          "type": "enum",
+          "values": [
+            "1K",
+            "2K",
+            "4K"
+          ]
+        }
+      },
+      "supports_streaming": false
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "file",
+          "image",
+          "text"
+        ],
+        "output_modalities": [
+          "image",
+          "text"
+        ]
+      },
+      "created": 1760624583,
+      "description": "GPT-5 Image Mini combines OpenAI's advanced language capabilities, powered by [GPT-5 Mini](https://openrouter.ai/openai/gpt-5-mini), with GPT Image 1 Mini for efficient image generation. This natively multimodal model features superior instruction following, text...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "moderation"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 8e-06,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "OpenAI",
+            "provider_slug": "openai",
+            "provider_tag": "openai",
+            "supported_parameters": {
+              "background": {
+                "type": "enum",
+                "values": [
+                  "auto",
+                  "transparent",
+                  "opaque"
+                ]
+              },
+              "input_references": {
+                "max": 16,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 10,
+                "min": 1,
+                "type": "range"
+              },
+              "output_compression": {
+                "max": 100,
+                "min": 0,
+                "type": "range"
+              },
+              "quality": {
+                "type": "enum",
+                "values": [
+                  "auto",
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              }
+            },
+            "supports_streaming": true
+          }
+        ],
+        "id": "openai/gpt-5-image-mini"
+      },
+      "endpoints": "/api/v1/images/models/openai/gpt-5-image-mini/endpoints",
+      "id": "openai/gpt-5-image-mini",
+      "name": "OpenAI: GPT-5 Image Mini",
+      "provider_slugs": [
+        "openai"
+      ],
+      "provider_tags": [
+        "openai"
+      ],
+      "supported_parameters": {
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "input_references": {
+          "max": 16,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 10,
+          "min": 1,
+          "type": "range"
+        },
+        "output_compression": {
+          "max": 100,
+          "min": 0,
+          "type": "range"
+        },
+        "quality": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "supports_streaming": true
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "image",
+          "text",
+          "file"
+        ],
+        "output_modalities": [
+          "image",
+          "text"
+        ]
+      },
+      "created": 1760447986,
+      "description": "[GPT-5](https://openrouter.ai/openai/gpt-5) Image combines OpenAI's GPT-5 model with state-of-the-art image generation capabilities. It offers major improvements in reasoning, code quality, and user experience while incorporating GPT Image 1's superior instruction following,...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "moderation"
+            ],
+            "pricing": [
+              {
+                "billable": "output_image",
+                "cost_usd": 4e-05,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "OpenAI",
+            "provider_slug": "openai",
+            "provider_tag": "openai",
+            "supported_parameters": {
+              "background": {
+                "type": "enum",
+                "values": [
+                  "auto",
+                  "transparent",
+                  "opaque"
+                ]
+              },
+              "input_references": {
+                "max": 16,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 10,
+                "min": 1,
+                "type": "range"
+              },
+              "output_compression": {
+                "max": 100,
+                "min": 0,
+                "type": "range"
+              },
+              "quality": {
+                "type": "enum",
+                "values": [
+                  "auto",
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              }
+            },
+            "supports_streaming": true
+          }
+        ],
+        "id": "openai/gpt-5-image"
+      },
+      "endpoints": "/api/v1/images/models/openai/gpt-5-image/endpoints",
+      "id": "openai/gpt-5-image",
+      "name": "OpenAI: GPT-5 Image",
+      "provider_slugs": [
+        "openai"
+      ],
+      "provider_tags": [
+        "openai"
+      ],
+      "supported_parameters": {
+        "background": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "transparent",
+            "opaque"
+          ]
+        },
+        "input_references": {
+          "max": 16,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 10,
+          "min": 1,
+          "type": "range"
+        },
+        "output_compression": {
+          "max": 100,
+          "min": 0,
+          "type": "range"
+        },
+        "quality": {
+          "type": "enum",
+          "values": [
+            "auto",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "supports_streaming": true
+    },
+    {
+      "architecture": {
+        "input_modalities": [
+          "image",
+          "text"
+        ],
+        "output_modalities": [
+          "image",
+          "text"
+        ]
+      },
+      "created": 1759870431,
+      "description": "Gemini 2.5 Flash Image, a.k.a. \"Nano Banana,\" is now generally available. It is a state of the art image generation model with contextual understanding. It is capable of image generation,...",
+      "endpoint_details": {
+        "endpoints": [
+          {
+            "allowed_passthrough_parameters": [
+              "cachedContent"
+            ],
+            "pricing": [
+              {
+                "billable": "input_image",
+                "cost_usd": 3e-07,
+                "unit": "token"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 3e-05,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "Google AI Studio",
+            "provider_slug": "google-ai-studio",
+            "provider_tag": "google-ai-studio",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "2:3",
+                  "3:2",
+                  "3:4",
+                  "4:3",
+                  "4:5",
+                  "5:4",
+                  "9:16",
+                  "16:9",
+                  "21:9"
+                ]
+              },
+              "input_references": {
+                "max": 3,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          },
+          {
+            "allowed_passthrough_parameters": [
+              "cachedContent"
+            ],
+            "pricing": [
+              {
+                "billable": "input_image",
+                "cost_usd": 3e-07,
+                "unit": "token"
+              },
+              {
+                "billable": "output_image",
+                "cost_usd": 3e-05,
+                "unit": "token"
+              }
+            ],
+            "provider_name": "Google Vertex",
+            "provider_slug": "google-vertex/global",
+            "provider_tag": "google-vertex/global",
+            "supported_parameters": {
+              "aspect_ratio": {
+                "type": "enum",
+                "values": [
+                  "1:1",
+                  "2:3",
+                  "3:2",
+                  "3:4",
+                  "4:3",
+                  "4:5",
+                  "5:4",
+                  "9:16",
+                  "16:9",
+                  "21:9"
+                ]
+              },
+              "input_references": {
+                "max": 3,
+                "min": 0,
+                "type": "range"
+              },
+              "n": {
+                "max": 1,
+                "min": 1,
+                "type": "range"
+              }
+            },
+            "supports_streaming": false
+          }
+        ],
+        "id": "google/gemini-2.5-flash-image"
+      },
+      "endpoints": "/api/v1/images/models/google/gemini-2.5-flash-image/endpoints",
+      "id": "google/gemini-2.5-flash-image",
+      "name": "Google: Nano Banana (Gemini 2.5 Flash Image)",
+      "provider_slugs": [
+        "google-ai-studio",
+        "google-vertex/global"
+      ],
+      "provider_tags": [
+        "google-ai-studio",
+        "google-vertex/global"
+      ],
+      "supported_parameters": {
+        "aspect_ratio": {
+          "type": "enum",
+          "values": [
+            "1:1",
+            "2:3",
+            "3:2",
+            "3:4",
+            "4:3",
+            "4:5",
+            "5:4",
+            "9:16",
+            "16:9",
+            "21:9"
+          ]
+        },
+        "input_references": {
+          "max": 3,
+          "min": 0,
+          "type": "range"
+        },
+        "n": {
+          "max": 1,
+          "min": 1,
+          "type": "range"
+        }
+      },
+      "supports_streaming": false
+    }
+  ],
+  "schema_version": 1,
+  "source": "bundled live OpenRouter catalogue snapshot",
+  "videos": [
+    {
+      "allowed_passthrough_parameters": [
+        "aigc_watermark"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+audio+video->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "minimax/hailuo-03-20260730",
+      "created": 1785366648,
+      "description": "MiniMax H3 is a lightweight, open-weights video generation model from MiniMax. It is designed for precise multimodal editing and controlled content generation, including instruction-guided edits, text and brand rendering, and...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image",
+              "video",
+              "audio"
+            ],
+            "instruct_type": null,
+            "modality": "text+image+audio+video->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1785366648,
+          "description": "MiniMax H3 is a lightweight, open-weights video generation model from MiniMax. It is designed for precise multimodal editing and controlled content generation, including instruction-guided edits, text and brand rendering, and...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "minimax/hailuo-3",
+              "model_name": "MiniMax: H3",
+              "name": "Minimax | minimax/hailuo-03-20260730",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "Minimax",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "max_tokens",
+                "temperature",
+                "top_p"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "minimax",
+              "throughput_last_30m": null,
+              "uptime_last_1d": 100,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "minimax/hailuo-3",
+          "name": "MiniMax: H3"
+        }
+      },
+      "generate_audio": true,
+      "hugging_face_id": null,
+      "id": "minimax/hailuo-3",
+      "name": "MiniMax: H3",
+      "pricing_skus": {
+        "duration_seconds": "0.13",
+        "reference_images": "0.04"
+      },
+      "provider_slugs": [
+        "minimax"
+      ],
+      "provider_tags": [
+        "minimax"
+      ],
+      "seed": false,
+      "supported_aspect_ratios": [
+        "21:9",
+        "16:9",
+        "4:3",
+        "1:1",
+        "3:4",
+        "9:16"
+      ],
+      "supported_durations": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "supported_frame_images": [
+        "first_frame",
+        "last_frame"
+      ],
+      "supported_resolutions": [
+        "2K"
+      ],
+      "supported_sizes": null
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "contentModeration",
+        "keyframes"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "video"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+video->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Media"
+      },
+      "canonical_slug": "runway/aleph-2-20260729",
+      "created": 1785339484,
+      "description": "Runway Aleph 2.0 is an in-context video editing model from Runway. It applies text instructions and keyframe-guided edits across existing footage while preserving details that are not meant to change....",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image",
+              "video"
+            ],
+            "instruct_type": null,
+            "modality": "text+image+video->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Media"
+          },
+          "created": 1785339484,
+          "description": "Runway Aleph 2.0 is an in-context video editing model from Runway. It applies text instructions and keyframe-guided edits across existing footage while preserving details that are not meant to change....",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "runway/aleph-2",
+              "model_name": "Runway: Aleph 2.0",
+              "name": "Runway | runway/aleph-2-20260729",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "Runway",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [],
+              "supports_implicit_caching": false,
+              "tag": "runway",
+              "throughput_last_30m": null,
+              "uptime_last_1d": null,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "runway/aleph-2",
+          "name": "Runway: Aleph 2.0"
+        }
+      },
+      "generate_audio": false,
+      "hugging_face_id": null,
+      "id": "runway/aleph-2",
+      "name": "Runway: Aleph 2.0",
+      "pricing_skus": {
+        "cents_per_second_output": "28",
+        "minimum_cents_per_generation": "56"
+      },
+      "provider_slugs": [
+        "runway"
+      ],
+      "provider_tags": [
+        "runway"
+      ],
+      "seed": true,
+      "supported_aspect_ratios": [
+        "16:9",
+        "4:3",
+        "3:2",
+        "1:1",
+        "2:3",
+        "3:4",
+        "9:16",
+        "21:9"
+      ],
+      "supported_durations": null,
+      "supported_frame_images": null,
+      "supported_resolutions": null,
+      "supported_sizes": null
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "contentModeration"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Media"
+      },
+      "canonical_slug": "runway/gen-4.5-20260729",
+      "created": 1785339483,
+      "description": "Runway Gen-4.5 is a video generation model from Runway for text-to-video and image-to-video workflows. It is designed for cinematic scene creation with strong motion quality, visual fidelity, and prompt adherence....",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Media"
+          },
+          "created": 1785339483,
+          "description": "Runway Gen-4.5 is a video generation model from Runway for text-to-video and image-to-video workflows. It is designed for cinematic scene creation with strong motion quality, visual fidelity, and prompt adherence....",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "runway/gen-4.5",
+              "model_name": "Runway: Gen-4.5",
+              "name": "Runway | runway/gen-4.5-20260729",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "Runway",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [],
+              "supports_implicit_caching": false,
+              "tag": "runway",
+              "throughput_last_30m": null,
+              "uptime_last_1d": 100,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "runway/gen-4.5",
+          "name": "Runway: Gen-4.5"
+        }
+      },
+      "generate_audio": false,
+      "hugging_face_id": null,
+      "id": "runway/gen-4.5",
+      "name": "Runway: Gen-4.5",
+      "pricing_skus": {
+        "cents_per_second_output": "12"
+      },
+      "provider_slugs": [
+        "runway"
+      ],
+      "provider_tags": [
+        "runway"
+      ],
+      "seed": true,
+      "supported_aspect_ratios": [
+        "16:9",
+        "9:16"
+      ],
+      "supported_durations": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "supported_frame_images": [
+        "first_frame"
+      ],
+      "supported_resolutions": [
+        "720p"
+      ],
+      "supported_sizes": [
+        "1280x720",
+        "720x1280"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Grok"
+      },
+      "canonical_slug": "x-ai/grok-imagine-video-1.5-20260719",
+      "created": 1784548100,
+      "description": "Grok Imagine Video 1.5 is a video generation model from xAI. It creates videos from text prompts, with an optional starting image to guide the scene. It can direct subject...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Grok"
+          },
+          "created": 1784548100,
+          "description": "Grok Imagine Video 1.5 is a video generation model from xAI. It creates videos from text prompts, with an optional starting image to guide the scene. It can direct subject...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "x-ai/grok-imagine-video-1.5",
+              "model_name": "xAI: Grok Imagine Video 1.5",
+              "name": "xAI | x-ai/grok-imagine-video-1.5-20260719",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "xAI",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "max_tokens",
+                "temperature",
+                "top_p",
+                "seed",
+                "logprobs",
+                "top_logprobs",
+                "response_format",
+                "stop",
+                "frequency_penalty",
+                "presence_penalty"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "xai",
+              "throughput_last_30m": null,
+              "uptime_last_1d": 100,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "x-ai/grok-imagine-video-1.5",
+          "name": "xAI: Grok Imagine Video 1.5"
+        }
+      },
+      "generate_audio": null,
+      "hugging_face_id": null,
+      "id": "x-ai/grok-imagine-video-1.5",
+      "name": "xAI: Grok Imagine Video 1.5",
+      "pricing_skus": {
+        "cents_per_image_input": "1",
+        "cents_per_video_output_second_1080p": "25",
+        "cents_per_video_output_second_480p": "8",
+        "cents_per_video_output_second_720p": "14"
+      },
+      "provider_slugs": [
+        "xai"
+      ],
+      "provider_tags": [
+        "xai"
+      ],
+      "seed": null,
+      "supported_aspect_ratios": null,
+      "supported_durations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "supported_frame_images": [
+        "first_frame"
+      ],
+      "supported_resolutions": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "supported_sizes": null
+    },
+    {
+      "allowed_passthrough_parameters": [],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "alibaba/happyhorse-1.1-20260624",
+      "created": 1782269643,
+      "description": "HappyHorse 1.1 is a video generation model from Alibaba. It generates short videos from a text prompt, a single starting image, or a set of reference images, with output up...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1782269643,
+          "description": "HappyHorse 1.1 is a video generation model from Alibaba. It generates short videos from a text prompt, a single starting image, or a set of reference images, with output up...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "alibaba/happyhorse-1.1",
+              "model_name": "Alibaba: HappyHorse 1.1",
+              "name": "Alibaba | alibaba/happyhorse-1.1-20260624",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "Alibaba",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "max_tokens",
+                "temperature",
+                "top_p",
+                "seed",
+                "presence_penalty",
+                "response_format"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "alibaba",
+              "throughput_last_30m": null,
+              "uptime_last_1d": 100,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "alibaba/happyhorse-1.1",
+          "name": "Alibaba: HappyHorse 1.1"
+        }
+      },
+      "generate_audio": null,
+      "hugging_face_id": null,
+      "id": "alibaba/happyhorse-1.1",
+      "name": "Alibaba: HappyHorse 1.1",
+      "pricing_skus": {
+        "duration_seconds_1080p": "0.1278",
+        "duration_seconds_720p": "0.0988"
+      },
+      "provider_slugs": [
+        "alibaba"
+      ],
+      "provider_tags": [
+        "alibaba"
+      ],
+      "seed": true,
+      "supported_aspect_ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "21:9",
+        "9:21"
+      ],
+      "supported_durations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "supported_frame_images": [
+        "first_frame"
+      ],
+      "supported_resolutions": [
+        "720p",
+        "1080p"
+      ],
+      "supported_sizes": [
+        "1280x720",
+        "720x1280",
+        "720x720",
+        "960x720",
+        "720x960",
+        "1680x720",
+        "720x1680",
+        "1920x1080",
+        "1080x1920",
+        "1080x1080",
+        "1440x1080",
+        "1080x1440",
+        "2520x1080",
+        "1080x2520"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "alibaba/happyhorse-1.0-20260624",
+      "created": 1782260324,
+      "description": "HappyHorse 1.0 is a video generation model from Alibaba. It generates short videos from a text prompt, a single starting image, or a set of reference images, with output up...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1782260324,
+          "description": "HappyHorse 1.0 is a video generation model from Alibaba. It generates short videos from a text prompt, a single starting image, or a set of reference images, with output up...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "alibaba/happyhorse-1.0",
+              "model_name": "Alibaba: HappyHorse 1.0",
+              "name": "Alibaba | alibaba/happyhorse-1.0-20260624",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "Alibaba",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "max_tokens",
+                "temperature",
+                "top_p",
+                "seed",
+                "presence_penalty",
+                "response_format"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "alibaba",
+              "throughput_last_30m": null,
+              "uptime_last_1d": null,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "alibaba/happyhorse-1.0",
+          "name": "Alibaba: HappyHorse 1.0"
+        }
+      },
+      "generate_audio": null,
+      "hugging_face_id": null,
+      "id": "alibaba/happyhorse-1.0",
+      "name": "Alibaba: HappyHorse 1.0",
+      "pricing_skus": {
+        "duration_seconds_1080p": "0.1694",
+        "duration_seconds_720p": "0.0988"
+      },
+      "provider_slugs": [
+        "alibaba"
+      ],
+      "provider_tags": [
+        "alibaba"
+      ],
+      "seed": true,
+      "supported_aspect_ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "21:9",
+        "9:21"
+      ],
+      "supported_durations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "supported_frame_images": [
+        "first_frame"
+      ],
+      "supported_resolutions": [
+        "720p",
+        "1080p"
+      ],
+      "supported_sizes": [
+        "1280x720",
+        "720x1280",
+        "720x720",
+        "960x720",
+        "720x960",
+        "1680x720",
+        "720x1680",
+        "1920x1080",
+        "1080x1920",
+        "1080x1080",
+        "1440x1080",
+        "1080x1440",
+        "2520x1080",
+        "1080x2520"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Grok"
+      },
+      "canonical_slug": "x-ai/grok-imagine-video-20260512",
+      "created": 1779117586,
+      "description": "Grok Imagine Video is xAI's fast, text-, image-, and reference-conditioned video generation model. It produces short videos (1\u201315 seconds, 24 fps) at 480p or 720p across seven aspect ratios -...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Grok"
+          },
+          "created": 1779117586,
+          "description": "Grok Imagine Video is xAI's fast, text-, image-, and reference-conditioned video generation model. It produces short videos (1\u201315 seconds, 24 fps) at 480p or 720p across seven aspect ratios -...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "x-ai/grok-imagine-video",
+              "model_name": "xAI: Grok Imagine Video",
+              "name": "xAI | x-ai/grok-imagine-video-20260512",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "xAI",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "max_tokens",
+                "temperature",
+                "top_p",
+                "seed",
+                "logprobs",
+                "top_logprobs",
+                "response_format",
+                "stop",
+                "frequency_penalty",
+                "presence_penalty"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "xai",
+              "throughput_last_30m": null,
+              "uptime_last_1d": 100,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "x-ai/grok-imagine-video",
+          "name": "xAI: Grok Imagine Video"
+        }
+      },
+      "generate_audio": null,
+      "hugging_face_id": null,
+      "id": "x-ai/grok-imagine-video",
+      "name": "xAI: Grok Imagine Video",
+      "pricing_skus": {
+        "cents_per_image_input": "0.2",
+        "cents_per_video_output_second_480p": "5",
+        "cents_per_video_output_second_720p": "7"
+      },
+      "provider_slugs": [
+        "xai"
+      ],
+      "provider_tags": [
+        "xai"
+      ],
+      "seed": null,
+      "supported_aspect_ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4",
+        "3:2",
+        "2:3"
+      ],
+      "supported_durations": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "supported_frame_images": [
+        "first_frame"
+      ],
+      "supported_resolutions": [
+        "480p",
+        "720p"
+      ],
+      "supported_sizes": [
+        "854x480",
+        "1280x720",
+        "480x854",
+        "720x1280",
+        "480x480",
+        "720x720",
+        "640x480",
+        "960x720",
+        "480x640",
+        "720x960",
+        "720x480",
+        "1080x720",
+        "480x720",
+        "720x1080"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "negative_prompt",
+        "cfg_scale"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "kwaivgi/kling-v3.0-pro-20260429",
+      "created": 1777496206,
+      "description": "Kling v3.0 Pro is Kuaishou's premium video generation model, offering higher visual quality than the Standard tier. It supports text-to-video and image-to-video workflows, with first-frame and last-frame control for precise...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1777496206,
+          "description": "Kling v3.0 Pro is Kuaishou's premium video generation model, offering higher visual quality than the Standard tier. It supports text-to-video and image-to-video workflows, with first-frame and last-frame control for precise...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "kwaivgi/kling-v3.0-pro",
+              "model_name": "Kling: Video v3.0 Pro",
+              "name": "AtlasCloud | kwaivgi/kling-v3.0-pro-20260429",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "AtlasCloud",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "max_tokens",
+                "temperature",
+                "top_p"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "atlas-cloud",
+              "throughput_last_30m": null,
+              "uptime_last_1d": 100,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "kwaivgi/kling-v3.0-pro",
+          "name": "Kling: Video v3.0 Pro"
+        }
+      },
+      "generate_audio": true,
+      "hugging_face_id": null,
+      "id": "kwaivgi/kling-v3.0-pro",
+      "name": "Kling: Video v3.0 Pro",
+      "pricing_skus": {
+        "duration_seconds": "0.112",
+        "duration_seconds_with_audio": "0.168",
+        "image_to_video_duration_seconds_1080p": "0.112",
+        "image_to_video_duration_seconds_720p": "0.112",
+        "text_to_video_duration_seconds_1080p": "0.112",
+        "text_to_video_duration_seconds_480p": "0.112",
+        "text_to_video_duration_seconds_720p": "0.112"
+      },
+      "provider_slugs": [
+        "atlas-cloud"
+      ],
+      "provider_tags": [
+        "atlas-cloud"
+      ],
+      "seed": false,
+      "supported_aspect_ratios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "supported_durations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "supported_frame_images": [
+        "first_frame",
+        "last_frame"
+      ],
+      "supported_resolutions": [
+        "720p"
+      ],
+      "supported_sizes": [
+        "1280x720",
+        "720x1280",
+        "720x720"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "negative_prompt",
+        "cfg_scale"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "kwaivgi/kling-v3.0-std-20260429",
+      "created": 1777496205,
+      "description": "Kling v3.0 Standard is a video generation model from Kuaishou. It supports text-to-video and image-to-video workflows, with first-frame and last-frame control for guided scene composition. Clips range from 3 to...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1777496205,
+          "description": "Kling v3.0 Standard is a video generation model from Kuaishou. It supports text-to-video and image-to-video workflows, with first-frame and last-frame control for guided scene composition. Clips range from 3 to...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "kwaivgi/kling-v3.0-std",
+              "model_name": "Kling: Video v3.0 Standard",
+              "name": "AtlasCloud | kwaivgi/kling-v3.0-std-20260429",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "AtlasCloud",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "max_tokens",
+                "temperature",
+                "top_p"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "atlas-cloud",
+              "throughput_last_30m": null,
+              "uptime_last_1d": 100,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "kwaivgi/kling-v3.0-std",
+          "name": "Kling: Video v3.0 Standard"
+        }
+      },
+      "generate_audio": true,
+      "hugging_face_id": null,
+      "id": "kwaivgi/kling-v3.0-std",
+      "name": "Kling: Video v3.0 Standard",
+      "pricing_skus": {
+        "duration_seconds": "0.084",
+        "duration_seconds_with_audio": "0.126",
+        "image_to_video_duration_seconds_1080p": "0.084",
+        "image_to_video_duration_seconds_720p": "0.084",
+        "text_to_video_duration_seconds_1080p": "0.084",
+        "text_to_video_duration_seconds_480p": "0.084",
+        "text_to_video_duration_seconds_720p": "0.084"
+      },
+      "provider_slugs": [
+        "atlas-cloud"
+      ],
+      "provider_tags": [
+        "atlas-cloud"
+      ],
+      "seed": false,
+      "supported_aspect_ratios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "supported_durations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "supported_frame_images": [
+        "first_frame",
+        "last_frame"
+      ],
+      "supported_resolutions": [
+        "720p"
+      ],
+      "supported_sizes": [
+        "1280x720",
+        "720x1280",
+        "720x720"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "personGeneration",
+        "aspectRatio",
+        "negativePrompt",
+        "conditioningScale",
+        "enhancePrompt"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "google/veo-3.1-fast-20260320",
+      "created": 1776994666,
+      "description": "Google's mid-tier video generation model balancing speed and quality. Veo 3.1 Fast generates high-quality video from text or image prompts with native synchronized audio, offering faster turnaround than Veo 3.1...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1776994666,
+          "description": "Google's mid-tier video generation model balancing speed and quality. Veo 3.1 Fast generates high-quality video from text or image prompts with native synchronized audio, offering faster turnaround than Veo 3.1...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "google/veo-3.1-fast",
+              "model_name": "Google: Veo 3.1 Fast",
+              "name": "Google | google/veo-3.1-fast-20260320",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "Google",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "max_tokens",
+                "temperature",
+                "top_p",
+                "seed",
+                "response_format"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "google-vertex",
+              "throughput_last_30m": null,
+              "uptime_last_1d": 100,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "google/veo-3.1-fast",
+          "name": "Google: Veo 3.1 Fast"
+        }
+      },
+      "generate_audio": true,
+      "hugging_face_id": null,
+      "id": "google/veo-3.1-fast",
+      "name": "Google: Veo 3.1 Fast",
+      "pricing_skus": {
+        "duration_seconds_with_audio": "0.12",
+        "duration_seconds_with_audio_4k": "0.30",
+        "duration_seconds_with_audio_720p": "0.10",
+        "duration_seconds_without_audio": "0.10",
+        "duration_seconds_without_audio_4k": "0.25",
+        "duration_seconds_without_audio_720p": "0.08"
+      },
+      "provider_slugs": [
+        "google-vertex"
+      ],
+      "provider_tags": [
+        "google-vertex"
+      ],
+      "seed": true,
+      "supported_aspect_ratios": [
+        "16:9",
+        "9:16"
+      ],
+      "supported_durations": [
+        4,
+        6,
+        8
+      ],
+      "supported_frame_images": [
+        "first_frame",
+        "last_frame"
+      ],
+      "supported_resolutions": [
+        "720p",
+        "1080p",
+        "4K"
+      ],
+      "supported_sizes": [
+        "1280x720",
+        "1080x1920",
+        "1920x1080",
+        "720x1280",
+        "3840x2160",
+        "2160x3840"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "personGeneration",
+        "aspectRatio",
+        "negativePrompt",
+        "conditioningScale",
+        "enhancePrompt"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "google/veo-3.1-lite-20260331",
+      "created": 1776978818,
+      "description": "Google's most cost-effective video generation model, designed for high-volume applications and rapid iteration. Veo 3.1 Lite generates 720p and 1080p video from text or image prompts with native synchronized audio...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1776978818,
+          "description": "Google's most cost-effective video generation model, designed for high-volume applications and rapid iteration. Veo 3.1 Lite generates 720p and 1080p video from text or image prompts with native synchronized audio...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "google/veo-3.1-lite",
+              "model_name": "Google: Veo 3.1 Lite",
+              "name": "Google | google/veo-3.1-lite-20260331",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "Google",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "max_tokens",
+                "temperature",
+                "top_p",
+                "seed",
+                "response_format"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "google-vertex",
+              "throughput_last_30m": null,
+              "uptime_last_1d": 100,
+              "uptime_last_30m": 100,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "google/veo-3.1-lite",
+          "name": "Google: Veo 3.1 Lite"
+        }
+      },
+      "generate_audio": true,
+      "hugging_face_id": null,
+      "id": "google/veo-3.1-lite",
+      "name": "Google: Veo 3.1 Lite",
+      "pricing_skus": {
+        "duration_seconds_with_audio": "0.08",
+        "duration_seconds_with_audio_720p": "0.05",
+        "duration_seconds_without_audio": "0.05",
+        "duration_seconds_without_audio_720p": "0.03"
+      },
+      "provider_slugs": [
+        "google-vertex"
+      ],
+      "provider_tags": [
+        "google-vertex"
+      ],
+      "seed": true,
+      "supported_aspect_ratios": [
+        "16:9",
+        "9:16"
+      ],
+      "supported_durations": [
+        8,
+        4,
+        6
+      ],
+      "supported_frame_images": [
+        "first_frame",
+        "last_frame"
+      ],
+      "supported_resolutions": [
+        "720p",
+        "1080p"
+      ],
+      "supported_sizes": [
+        "1280x720",
+        "720x1280",
+        "1920x1080",
+        "1080x1920"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "negative_prompt"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "kwaivgi/kling-video-o1-20260420",
+      "created": 1776704777,
+      "description": "Kling Video O1 is a video generation model from Kuaishou. It supports text and image inputs with video output, enabling text-to-video and image-to-video workflows. It is suited for cinematic content...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1776704777,
+          "description": "Kling Video O1 is a video generation model from Kuaishou. It supports text and image inputs with video output, enabling text-to-video and image-to-video workflows. It is suited for cinematic content...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "kwaivgi/kling-video-o1",
+              "model_name": "Kling: Video O1",
+              "name": "AtlasCloud | kwaivgi/kling-video-o1-20260420",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "AtlasCloud",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "max_tokens",
+                "temperature",
+                "top_p"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "atlas-cloud",
+              "throughput_last_30m": null,
+              "uptime_last_1d": null,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "kwaivgi/kling-video-o1",
+          "name": "Kling: Video O1"
+        }
+      },
+      "generate_audio": true,
+      "hugging_face_id": null,
+      "id": "kwaivgi/kling-video-o1",
+      "name": "Kling: Video O1",
+      "pricing_skus": {
+        "duration_seconds": "0.1120"
+      },
+      "provider_slugs": [
+        "atlas-cloud"
+      ],
+      "provider_tags": [
+        "atlas-cloud"
+      ],
+      "seed": false,
+      "supported_aspect_ratios": [
+        "16:9",
+        "9:16",
+        "1:1"
+      ],
+      "supported_durations": [
+        5,
+        10
+      ],
+      "supported_frame_images": [
+        "first_frame",
+        "last_frame"
+      ],
+      "supported_resolutions": [
+        "720p"
+      ],
+      "supported_sizes": [
+        "1280x720",
+        "720x1280",
+        "720x720"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "prompt_optimizer",
+        "fast_pretreatment"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "minimax/hailuo-2.3-20260420",
+      "created": 1776702740,
+      "description": "Hailuo 2.3 is a video generation model from MiniMax. It accepts text prompts and reference images as input and generates video output, supporting both text-to-video and image-to-video workflows. It is...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1776702740,
+          "description": "Hailuo 2.3 is a video generation model from MiniMax. It accepts text prompts and reference images as input and generates video output, supporting both text-to-video and image-to-video workflows. It is...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "minimax/hailuo-2.3",
+              "model_name": "MiniMax: Hailuo 2.3",
+              "name": "Minimax | minimax/hailuo-2.3-20260420",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "Minimax",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "max_tokens",
+                "temperature",
+                "top_p"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "minimax",
+              "throughput_last_30m": null,
+              "uptime_last_1d": null,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "minimax/hailuo-2.3",
+          "name": "MiniMax: Hailuo 2.3"
+        }
+      },
+      "generate_audio": false,
+      "hugging_face_id": null,
+      "id": "minimax/hailuo-2.3",
+      "name": "MiniMax: Hailuo 2.3",
+      "pricing_skus": {
+        "duration_seconds": "0.0817"
+      },
+      "provider_slugs": [
+        "minimax"
+      ],
+      "provider_tags": [
+        "minimax"
+      ],
+      "seed": null,
+      "supported_aspect_ratios": [
+        "16:9"
+      ],
+      "supported_durations": [
+        6,
+        10
+      ],
+      "supported_frame_images": [
+        "first_frame"
+      ],
+      "supported_resolutions": [
+        "1080p"
+      ],
+      "supported_sizes": [
+        "1920x1080"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "watermark",
+        "req_key"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+audio+video->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "bytedance/seedance-2.0-fast-20260414",
+      "created": 1776211362,
+      "description": "Seedance 2.0 Fast is a video generation model from ByteDance. It supports text-to-video, image-to-video with first and last frame control, and multimodal reference-to-video. It prioritizes generation speed and lower cost...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image",
+              "video",
+              "audio"
+            ],
+            "instruct_type": null,
+            "modality": "text+image+audio+video->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1776211362,
+          "description": "Seedance 2.0 Fast is a video generation model from ByteDance. It supports text-to-video, image-to-video with first and last frame control, and multimodal reference-to-video. It prioritizes generation speed and lower cost...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "bytedance/seedance-2.0-fast",
+              "model_name": "ByteDance: Seedance 2.0 Fast",
+              "name": "Seed | bytedance/seedance-2.0-fast-20260414",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "Seed",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "frequency_penalty"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "seed",
+              "throughput_last_30m": null,
+              "uptime_last_1d": 100,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "bytedance/seedance-2.0-fast",
+          "name": "ByteDance: Seedance 2.0 Fast"
+        }
+      },
+      "generate_audio": true,
+      "hugging_face_id": null,
+      "id": "bytedance/seedance-2.0-fast",
+      "name": "ByteDance: Seedance 2.0 Fast",
+      "pricing_skus": {
+        "video_tokens": "0.0000056",
+        "video_tokens_without_audio": "0.0000056"
+      },
+      "provider_slugs": [
+        "seed"
+      ],
+      "provider_tags": [
+        "seed"
+      ],
+      "seed": true,
+      "supported_aspect_ratios": [
+        "1:1",
+        "3:4",
+        "9:16",
+        "4:3",
+        "16:9",
+        "21:9",
+        "9:21"
+      ],
+      "supported_durations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "supported_frame_images": [
+        "first_frame",
+        "last_frame"
+      ],
+      "supported_resolutions": [
+        "480p",
+        "720p"
+      ],
+      "supported_sizes": [
+        "480x480",
+        "480x640",
+        "480x854",
+        "640x480",
+        "854x480",
+        "1120x480",
+        "720x720",
+        "720x960",
+        "720x1280",
+        "720x1680",
+        "960x720",
+        "1280x720",
+        "1680x720"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "negative_prompt",
+        "prompt_extend",
+        "audio",
+        "ratio",
+        "last_image",
+        "video",
+        "videos",
+        "images"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "alibaba/wan-2.7-20260414",
+      "created": 1776211362,
+      "description": "Wan 2.7 is a video generation model from Alibaba. It supports text-to-video, image-to-video with first and last frame control, and reference-to-video, where multiple reference images guide the style and content...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1776211362,
+          "description": "Wan 2.7 is a video generation model from Alibaba. It supports text-to-video, image-to-video with first and last frame control, and reference-to-video, where multiple reference images guide the style and content...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "alibaba/wan-2.7",
+              "model_name": "Alibaba: Wan 2.7",
+              "name": "AtlasCloud | alibaba/wan-2.7-20260414",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "AtlasCloud",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "max_tokens",
+                "temperature",
+                "top_p"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "atlas-cloud",
+              "throughput_last_30m": null,
+              "uptime_last_1d": 100,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "alibaba/wan-2.7",
+          "name": "Alibaba: Wan 2.7"
+        }
+      },
+      "generate_audio": true,
+      "hugging_face_id": null,
+      "id": "alibaba/wan-2.7",
+      "name": "Alibaba: Wan 2.7",
+      "pricing_skus": {
+        "duration_seconds": "0.1"
+      },
+      "provider_slugs": [
+        "atlas-cloud"
+      ],
+      "provider_tags": [
+        "atlas-cloud"
+      ],
+      "seed": true,
+      "supported_aspect_ratios": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:3",
+        "3:4"
+      ],
+      "supported_durations": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "supported_frame_images": [
+        "first_frame",
+        "last_frame"
+      ],
+      "supported_resolutions": [
+        "720p",
+        "1080p"
+      ],
+      "supported_sizes": [
+        "1280x720",
+        "720x1280",
+        "1920x1080",
+        "1080x1920",
+        "720x720",
+        "1080x1080",
+        "960x720",
+        "720x960",
+        "1440x1080",
+        "1080x1440"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "watermark",
+        "req_key"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image",
+          "video",
+          "audio"
+        ],
+        "instruct_type": null,
+        "modality": "text+image+audio+video->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "bytedance/seedance-2.0-20260414",
+      "created": 1776211362,
+      "description": "Seedance 2.0 is a video generation model from ByteDance. It supports text-to-video, image-to-video with first and last frame control, and multimodal reference-to-video. It is particularly strong at preserving character consistency,...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image",
+              "video",
+              "audio"
+            ],
+            "instruct_type": null,
+            "modality": "text+image+audio+video->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1776211362,
+          "description": "Seedance 2.0 is a video generation model from ByteDance. It supports text-to-video, image-to-video with first and last frame control, and multimodal reference-to-video. It is particularly strong at preserving character consistency,...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "bytedance/seedance-2.0",
+              "model_name": "ByteDance: Seedance 2.0",
+              "name": "Seed | bytedance/seedance-2.0-20260414",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "Seed",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "frequency_penalty"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "seed",
+              "throughput_last_30m": null,
+              "uptime_last_1d": 100,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "bytedance/seedance-2.0",
+          "name": "ByteDance: Seedance 2.0"
+        }
+      },
+      "generate_audio": true,
+      "hugging_face_id": null,
+      "id": "bytedance/seedance-2.0",
+      "name": "ByteDance: Seedance 2.0",
+      "pricing_skus": {
+        "video_tokens": "0.000007",
+        "video_tokens_without_audio": "0.000007"
+      },
+      "provider_slugs": [
+        "seed"
+      ],
+      "provider_tags": [
+        "seed"
+      ],
+      "seed": true,
+      "supported_aspect_ratios": [
+        "1:1",
+        "3:4",
+        "9:16",
+        "4:3",
+        "16:9",
+        "21:9",
+        "9:21"
+      ],
+      "supported_durations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "supported_frame_images": [
+        "first_frame",
+        "last_frame"
+      ],
+      "supported_resolutions": [
+        "480p",
+        "720p",
+        "1080p",
+        "4K"
+      ],
+      "supported_sizes": [
+        "480x480",
+        "480x640",
+        "480x854",
+        "640x480",
+        "854x480",
+        "1120x480",
+        "720x720",
+        "720x960",
+        "720x1280",
+        "720x1680",
+        "960x720",
+        "1280x720",
+        "1680x720",
+        "1080x1080",
+        "1080x1440",
+        "1080x1920",
+        "1440x1080",
+        "1920x1080",
+        "2520x1080",
+        "3840x2160",
+        "2160x3840",
+        "2160x2160",
+        "2880x2160",
+        "2160x2880",
+        "5040x2160"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "negative_prompt",
+        "enable_prompt_expansion",
+        "shot_type",
+        "audio",
+        "size"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "alibaba/wan-2.6-20260327",
+      "created": 1774659190,
+      "description": "Alibaba's most advanced video generation model, supporting over 10 visual creation capabilities in a unified system. Wan 2.6 generates 1080p video at 24fps from text, images, reference videos, or audio,...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1774659190,
+          "description": "Alibaba's most advanced video generation model, supporting over 10 visual creation capabilities in a unified system. Wan 2.6 generates 1080p video at 24fps from text, images, reference videos, or audio,...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "alibaba/wan-2.6",
+              "model_name": "Alibaba: Wan 2.6",
+              "name": "AtlasCloud | alibaba/wan-2.6-20260327",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "AtlasCloud",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "max_tokens",
+                "temperature",
+                "top_p"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "atlas-cloud",
+              "throughput_last_30m": null,
+              "uptime_last_1d": null,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "alibaba/wan-2.6",
+          "name": "Alibaba: Wan 2.6"
+        }
+      },
+      "generate_audio": true,
+      "hugging_face_id": null,
+      "id": "alibaba/wan-2.6",
+      "name": "Alibaba: Wan 2.6",
+      "pricing_skus": {
+        "image_to_video_duration_seconds_1080p": "0.15",
+        "image_to_video_duration_seconds_720p": "0.10",
+        "text_to_video_duration_seconds_1080p": "0.12",
+        "text_to_video_duration_seconds_480p": "0.04",
+        "text_to_video_duration_seconds_720p": "0.08"
+      },
+      "provider_slugs": [
+        "atlas-cloud"
+      ],
+      "provider_tags": [
+        "atlas-cloud"
+      ],
+      "seed": true,
+      "supported_aspect_ratios": [
+        "16:9",
+        "9:16"
+      ],
+      "supported_durations": [
+        5,
+        10
+      ],
+      "supported_frame_images": [
+        "first_frame"
+      ],
+      "supported_resolutions": [
+        "720p",
+        "1080p"
+      ],
+      "supported_sizes": [
+        "1280x720",
+        "1080x1920",
+        "720x1280",
+        "1920x1080"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "watermark",
+        "req_key"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "bytedance/seedance-1-5-pro-20260320",
+      "created": 1774277608,
+      "description": "ByteDance's next-generation audio-visual generation model with a 4.5B parameter Dual-Branch Diffusion Transformer architecture. Seedance 1.5 Pro generates video and audio simultaneously in a single unified pass \u2014 eliminating the timing...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1774277608,
+          "description": "ByteDance's next-generation audio-visual generation model with a 4.5B parameter Dual-Branch Diffusion Transformer architecture. Seedance 1.5 Pro generates video and audio simultaneously in a single unified pass \u2014 eliminating the timing...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "bytedance/seedance-1-5-pro",
+              "model_name": "ByteDance: Seedance 1.5 Pro",
+              "name": "Seed | bytedance/seedance-1-5-pro-20260320",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "Seed",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "frequency_penalty"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "seed",
+              "throughput_last_30m": null,
+              "uptime_last_1d": 100,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "bytedance/seedance-1-5-pro",
+          "name": "ByteDance: Seedance 1.5 Pro"
+        }
+      },
+      "generate_audio": true,
+      "hugging_face_id": null,
+      "id": "bytedance/seedance-1-5-pro",
+      "name": "ByteDance: Seedance 1.5 Pro",
+      "pricing_skus": {
+        "video_tokens": "0.0000024",
+        "video_tokens_without_audio": "0.0000012"
+      },
+      "provider_slugs": [
+        "seed"
+      ],
+      "provider_tags": [
+        "seed"
+      ],
+      "seed": true,
+      "supported_aspect_ratios": [
+        "1:1",
+        "3:4",
+        "9:16",
+        "9:21",
+        "4:3",
+        "16:9",
+        "21:9"
+      ],
+      "supported_durations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "supported_frame_images": [
+        "first_frame",
+        "last_frame"
+      ],
+      "supported_resolutions": [
+        "480p",
+        "720p",
+        "1080p"
+      ],
+      "supported_sizes": [
+        "480x480",
+        "480x640",
+        "480x854",
+        "480x1120",
+        "640x480",
+        "720x720",
+        "720x960",
+        "720x1280",
+        "720x1680",
+        "854x480",
+        "960x720",
+        "1080x1080",
+        "1080x1440",
+        "1080x1920",
+        "1080x2520",
+        "1120x480",
+        "1280x720",
+        "1440x1080",
+        "1680x720",
+        "1920x1080",
+        "2520x1080"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "quality",
+        "style"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "openai/sora-2-pro-20260320",
+      "created": 1774277521,
+      "description": "OpenAI's flagship video generation model, delivering production-quality video with physics-accurate motion, synchronized audio, and world-state persistence across shots. Sora 2 Pro follows intricate multi-shot instructions while maintaining consistent spatial relationships...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1774277521,
+          "description": "OpenAI's flagship video generation model, delivering production-quality video with physics-accurate motion, synchronized audio, and world-state persistence across shots. Sora 2 Pro follows intricate multi-shot instructions while maintaining consistent spatial relationships...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "openai/sora-2-pro",
+              "model_name": "OpenAI: Sora 2 Pro",
+              "name": "OpenAI | openai/sora-2-pro-20260320",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "OpenAI",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "stop",
+                "frequency_penalty",
+                "presence_penalty",
+                "logit_bias",
+                "logprobs",
+                "top_logprobs"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "openai",
+              "throughput_last_30m": null,
+              "uptime_last_1d": null,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "openai/sora-2-pro",
+          "name": "OpenAI: Sora 2 Pro"
+        }
+      },
+      "generate_audio": true,
+      "hugging_face_id": null,
+      "id": "openai/sora-2-pro",
+      "name": "OpenAI: Sora 2 Pro",
+      "pricing_skus": {
+        "duration_seconds_1024p": "0.50",
+        "duration_seconds_1080p": "0.50",
+        "duration_seconds_720p": "0.30"
+      },
+      "provider_slugs": [
+        "openai"
+      ],
+      "provider_tags": [
+        "openai"
+      ],
+      "seed": false,
+      "supported_aspect_ratios": [
+        "16:9",
+        "9:16"
+      ],
+      "supported_durations": [
+        4,
+        8,
+        12,
+        16,
+        20
+      ],
+      "supported_frame_images": null,
+      "supported_resolutions": [
+        "720p",
+        "1080p"
+      ],
+      "supported_sizes": [
+        "1280x720",
+        "1080x1920",
+        "1920x1080",
+        "720x1280"
+      ]
+    },
+    {
+      "allowed_passthrough_parameters": [
+        "personGeneration",
+        "aspectRatio",
+        "negativePrompt",
+        "conditioningScale",
+        "enhancePrompt"
+      ],
+      "architecture": {
+        "input_modalities": [
+          "text",
+          "image"
+        ],
+        "instruct_type": null,
+        "modality": "text+image->video",
+        "output_modalities": [
+          "video"
+        ],
+        "tokenizer": "Other"
+      },
+      "canonical_slug": "google/veo-3.1-20260320",
+      "created": 1774277148,
+      "description": "Google's state-of-the-art video generation model, built for maximum visual fidelity in final production cuts. Veo 3.1 generates high-quality 1080p video from text or image prompts with native synchronized audio \u2014...",
+      "endpoint_details": {
+        "data": {
+          "architecture": {
+            "input_modalities": [
+              "text",
+              "image"
+            ],
+            "instruct_type": null,
+            "modality": "text+image->video",
+            "output_modalities": [
+              "video"
+            ],
+            "tokenizer": "Other"
+          },
+          "created": 1774277148,
+          "description": "Google's state-of-the-art video generation model, built for maximum visual fidelity in final production cuts. Veo 3.1 generates high-quality 1080p video from text or image prompts with native synchronized audio \u2014...",
+          "endpoints": [
+            {
+              "context_length": 0,
+              "latency_last_30m": null,
+              "max_completion_tokens": null,
+              "max_prompt_tokens": null,
+              "model_id": "google/veo-3.1",
+              "model_name": "Google: Veo 3.1",
+              "name": "Google | google/veo-3.1-20260320",
+              "pricing": {
+                "completion": "0",
+                "discount": 0,
+                "prompt": "0"
+              },
+              "provider_name": "Google",
+              "quantization": "unknown",
+              "status": 0,
+              "supported_parameters": [
+                "max_tokens",
+                "temperature",
+                "top_p",
+                "seed",
+                "response_format"
+              ],
+              "supports_implicit_caching": false,
+              "tag": "google-vertex",
+              "throughput_last_30m": null,
+              "uptime_last_1d": 100,
+              "uptime_last_30m": null,
+              "uptime_last_5m": null
+            }
+          ],
+          "id": "google/veo-3.1",
+          "name": "Google: Veo 3.1"
+        }
+      },
+      "generate_audio": true,
+      "hugging_face_id": null,
+      "id": "google/veo-3.1",
+      "name": "Google: Veo 3.1",
+      "pricing_skus": {
+        "duration_seconds_with_audio": "0.40",
+        "duration_seconds_with_audio_4k": "0.60",
+        "duration_seconds_without_audio": "0.20",
+        "duration_seconds_without_audio_4k": "0.40"
+      },
+      "provider_slugs": [
+        "google-vertex"
+      ],
+      "provider_tags": [
+        "google-vertex"
+      ],
+      "seed": true,
+      "supported_aspect_ratios": [
+        "16:9",
+        "9:16"
+      ],
+      "supported_durations": [
+        4,
+        6,
+        8
+      ],
+      "supported_frame_images": [
+        "first_frame",
+        "last_frame"
+      ],
+      "supported_resolutions": [
+        "720p",
+        "1080p",
+        "4K"
+      ],
+      "supported_sizes": [
+        "1280x720",
+        "1080x1920",
+        "1920x1080",
+        "720x1280",
+        "3840x2160",
+        "2160x3840"
+      ]
+    }
+  ]
+}

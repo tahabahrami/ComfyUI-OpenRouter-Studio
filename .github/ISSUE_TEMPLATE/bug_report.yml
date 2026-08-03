@@ -1,0 +1,62 @@
+name: Bug report
+description: Report a reproducible OpenRouter Studio problem without sharing secrets.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve OpenRouter Studio. Never paste an API key, authorization header, private prompt, base64 media, or unreviewed ledger into this form.
+  - type: input
+    id: version
+    attributes:
+      label: OpenRouter Studio version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: comfy-version
+    attributes:
+      label: ComfyUI version
+      placeholder: 0.28.0 or newer
+    validations:
+      required: true
+  - type: dropdown
+    id: node
+    attributes:
+      label: Node
+      options:
+        - Image
+        - Video
+        - Resume Video
+        - Status
+        - Installation or first-run connection
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the exact error after removing secrets and private content.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Keep confirm paid generation off unless the problem genuinely requires a paid request.
+      placeholder: |
+        1. Add ...
+        2. Select ...
+        3. Queue ...
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety check
+      options:
+        - label: I removed API keys, authorization headers, private prompts, base64 media, and client data.
+          required: true
+        - label: I understand that interrupting local polling does not cancel a remote video task.
+          required: true
