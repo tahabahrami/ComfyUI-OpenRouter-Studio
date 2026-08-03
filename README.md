@@ -16,10 +16,14 @@ OpenRouter Studio is designed for real production work: credentials never enter 
 
 ## Highlights
 
+- **Easy Studio Mode.** A focused image/video workspace puts prompt, references, format, model choice, and Create in one place; **Open in Canvas** keeps the full model-specific node editable without generating.
+- **Visual model and recipe discovery.** Search the live catalogue by media, speed, pricing availability, resolution, duration, native audio, or reference support; save favorites, reuse recents, or let the deterministic Auto rule choose a compatible model.
+- **Production continuity.** Packaged product, character, image-to-video, first/last-frame, storyboard, and social-format recipes become real editable Comfy subgraphs. The Job & Asset Center adds visual history, reusable assets, resume actions, and canvas drag/drop.
 - **Image and video in one coherent pack.** Image responses become native ComfyUI `IMAGE` and `MASK` batches; completed videos become native ComfyUI `VIDEO` values with a poster frame.
 - **Live catalogue, offline-safe.** At startup the pack merges OpenRouter's live media catalogue with a bundled snapshot. The current snapshot, captured 2026-08-03, contains **38 image models and 20 video models**.
 - **Model-specific controls.** Resolution, aspect ratio, duration, audio, seed, reference limits, output format, quality, background, compression, and provider passthrough fields appear only where relevant.
 - **Serious reference support.** Images can be used as image-generation references or video first/last frames. Models whose declared input architecture supports them can also accept image, video, and audio references.
+- **Reference Inspector with honest evidence.** Open **Inspect refs** on a Studio job to compare an available local reference with the result and review locally recorded attachment, request-encoding, and OpenRouter-response evidence. It cannot prove that a model used a reference or measure its influence.
 - **Provider-aware routing.** A specific OpenRouter provider endpoint can be selected while preserving the distinction between routing tags and provider-option slugs.
 - **Safe advanced mode.** Friendly typed controls cover documented special parameters. A raw JSON escape hatch remains available, with strict allowlist validation enabled by default.
 - **Native vector preservation.** SVG outputs, including Recraft vector results, are saved as raw `.svg` artifacts and rasterized with `resvg-py` for ComfyUI preview.
@@ -61,11 +65,11 @@ That is all; no model downloads are required. Manager also handles future update
    The installer finds common Desktop, portable, and source-checkout locations, uses ComfyUI's own Python, installs the pack safely, and pauses so you can read the result. It does not ask for or receive your key. On Windows Portable and common ComfyUI Desktop layouts, the launcher can use ComfyUI's bundled Python even when system Python is not installed.
 3. **Restart ComfyUI.** The “One key. The whole studio.” screen opens automatically. Paste the key and select **Connect OpenRouter**.
 
-That is the complete local setup. Add one of the four nodes under **OpenRouter Studio** when you are ready to create. If you dismiss the first-run screen, use the persistent **Add your API key** button at the bottom-right of ComfyUI. You can also right-click any OpenRouter Studio node and choose **Set up OpenRouter API key**.
+That is the complete local setup. Select **Open Studio** at the bottom-right of ComfyUI for the beginner workspace, or add one of the five nodes under **OpenRouter Studio**. If you dismiss the first-run screen, use the persistent **Add your API key** button. You can also right-click any OpenRouter Studio node and choose **Set up OpenRouter API key**.
 
 ### Terminal fallback
 
-If double-clicking is unavailable, open a terminal in this folder and run:
+The terminal wizard is included in the GitHub release ZIP and source repository, but not in the lean Comfy Registry/Manager archive. Manager users normally need only the local first-run connection screen. From an extracted release ZIP or clone, open a terminal in that folder and run:
 
 ```bash
 python3 scripts/quick_setup.py
@@ -91,7 +95,7 @@ Clone or copy the repository to `<ComfyUI>/custom_nodes/ComfyUI-OpenRouter-Studi
 
 ## Configure or share your OpenRouter key
 
-The double-click installers leave the key for ComfyUI's local first-run screen. If no key is already configured, the terminal wizard asks for it automatically. To configure only the credential later, rerun the terminal wizard without reinstalling dependencies:
+The double-click installers leave the key for ComfyUI's local first-run screen. In a GitHub release ZIP or clone, the terminal wizard asks for it automatically when no key is configured. To configure only the credential later from one of those source folders, rerun the wizard without reinstalling dependencies:
 
 ```bash
 python3 scripts/quick_setup.py --skip-dependencies
@@ -125,13 +129,51 @@ Optional environment variables:
 | `OPENROUTER_STUDIO_DATA_DIR` | Overrides the private data directory for credentials, catalogue cache, and ledger. |
 | `OPENROUTER_STUDIO_OFFLINE=1` | Skips live catalogue fetches and uses cache/snapshot data. Generation still needs network access. |
 
-## First generation
+## Studio Mode — recommended
 
-1. Add `OpenRouter Studio · Image` or `OpenRouter Studio · Video`. Recovery and diagnostics use `OpenRouter Studio · Resume Video` and `OpenRouter Studio · Status`.
-2. Select the model first. Its model panel will repopulate with the exact normalized and provider-specific options known for that model.
-3. Add a prompt and any references. Leave a control at **provider default** unless you need to override it.
-4. Review provider routing, resolution/duration, generated-audio choice, and any displayed cost estimate.
-5. Queue the workflow. Image and video generation nodes submit immediately using the selected settings; the resume and status nodes never create a new generation task.
+1. Select **Open Studio**, choose **Image** or **Video**, and write the creative direction.
+2. Keep **Auto — best fit**, or open the visual Model Explorer. Add references from the Asset Center and choose only the format controls the selected catalogue model advertises.
+3. Select **Create** to queue only the new Studio output branch. Select **Open in Canvas** to add the configured node, references, and preview/save sink without generating.
+
+The Techniques page builds complete editable subgraphs for product photos, character sheets, image-to-video, first/last-frame animation, six-beat storyboards, and social variants. A technique may contain several generation nodes; Studio shows the node/output count before Create.
+
+Completed jobs and reusable images appear in the Job & Asset Center with previews, cost/status metadata, resume actions, and **Open in Canvas**. Saved assets are local to that ComfyUI profile and can be dragged onto the graph.
+
+The non-destructive image workspace supports crops, layers, opacity, composition, outpaint canvas expansion, and painted inpaint/removal masks. Each save creates a new asset branch and preserves the source. OpenRouter's dedicated Image API currently advertises reference images but no explicit mask parameter, so **Save & Canvas** exposes native `IMAGE` and `MASK` outputs for a real ComfyUI inpaint workflow; Studio does not pretend a reference-only request is mask-accurate.
+
+### Reference images and prompts
+
+A reference image is visual context; it does not replace the required text prompt. Connect one source image once, starting at `reference_1`, then describe what the model should preserve and what it should change.
+
+References are ordered. `reference_1` is the first reference image, `reference_2` is the second, and so on. OpenRouter sends that order through `input_references[]`; there is no provider-side reference ID that must be typed into the prompt. The most portable wording is ordinary language:
+
+> Keep the identity, face, and clothing from the first reference image. Place the character in a snowy forest at blue hour, medium portrait, soft rim light. Do not change age, hairstyle, or costume colors.
+
+For multiple inputs, give every image one explicit job:
+
+> Use the person from the first reference image as the subject and the second reference image only as the lighting and color reference. Preserve the subject's identity and clothing; do not copy objects from the style image.
+
+OpenRouter Studio also accepts `@image_ref1`, `@image_ref2`, and higher numbered shortcuts in image prompts. These are local conveniences, not OpenRouter syntax: the node expands them into “the first reference image,” “the second reference image,” and so on before submission. An out-of-range shortcut is rejected before a request is sent, and exact duplicate references are uploaded only once.
+
+For video, keep all selected images in **Auto/general guidance** roles, or use only explicit **First frame** and **Last frame** roles. Studio blocks a mixed frame-plus-guidance request because providers may ignore one of those two modes; the dedicated first-frame and first-to-last Techniques configure the frame roles automatically.
+
+For reliable reference edits, state (1) each reference's role, (2) the details that must stay unchanged, (3) the requested change, and (4) composition, camera, lighting, or output constraints. This follows the ordered-image patterns in the official [OpenRouter image API](https://openrouter.ai/docs/guides/overview/multimodal/image-generation), [Gemini image-generation guide](https://ai.google.dev/gemini-api/docs/image-generation), and [OpenAI image guide](https://developers.openai.com/api/docs/guides/image-generation).
+
+### Reference Inspector
+
+Jobs that contain references show **Inspect refs** in the Job & Asset Center. The inspector provides a before/after view when the local source asset and generated result are still available, plus a three-step local trail: assets attached in Studio, unique references encoded into the redacted request summary, and whether a definitive OpenRouter response was recorded.
+
+This evidence is deliberately conservative. It does not expose prompts, reference URLs, hashes, or embedded media, and it cannot prove that OpenRouter decoded every reference or that the selected model used it. If the provider response is unknown, check OpenRouter activity before retrying to avoid a possible duplicate generation.
+
+## Advanced nodes
+
+- `OpenRouter Studio · Image` — catalogue-driven image generation and reference editing.
+- `OpenRouter Studio · Video` — text/image/video/audio-guided video generation.
+- `OpenRouter Studio · Resume Video` — continue polling an existing task without resubmitting it.
+- `OpenRouter Studio · Asset` — load a Studio image plus its saved/alpha-derived mask into the graph.
+- `OpenRouter Studio · Status` — inspect credential, catalogue, and credit status without generating.
+
+Select the model first on generation nodes; its panel repopulates with the normalized and provider-specific options known for that model. Leave a control at **provider default** unless you need to override it.
 
 ## Billing and retry semantics
 
@@ -179,7 +221,9 @@ Private operational state is stored under:
 <ComfyUI user directory>/__openrouter_studio/
 ├── catalog_cache.json
 ├── credentials.json
-└── jobs.sqlite3
+├── jobs.sqlite3
+├── studio_assets.sqlite3
+└── studio_assets/
 ```
 
 Raw generated files are retained where possible. Raster results can be batched even when their dimensions differ: each image is placed at the top-left of a transparent canvas matching the largest result, and the corresponding alpha-derived mask marks transparent padding.
@@ -188,6 +232,7 @@ Raw generated files are retained where possible. Raster results can be batched e
 
 - Workflows contain model settings and prompts, but never the API key managed by this pack.
 - The ledger stores hashes and redacted summaries, not raw prompts or base64 reference payloads.
+- Studio assets and masks remain in the owner-private ComfyUI user directory and are served only to the same-origin loopback Studio page.
 - Reference media is encoded locally and sent to OpenRouter when the corresponding generation node is queued.
 - OpenRouter's video-generation guide states that video generation is not Zero Data Retention eligible. Apply your own privacy and rights policy before uploading people, client material, or confidential assets.
 

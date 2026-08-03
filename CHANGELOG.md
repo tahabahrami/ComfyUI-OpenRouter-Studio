@@ -6,6 +6,37 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-08-04
+
+### Added
+
+- Easy Studio Mode with focused image/video creation and non-generating Open in Canvas flow.
+- Visual Model Explorer with catalogue search, capability filters, favorites, recents, pricing-unit-safe summaries, and deterministic Auto selection.
+- Six server-defined Techniques that materialize full editable subgraphs, including declared image, poster, and video outputs.
+- Job & Asset Center with visual history, scoped resume/open actions, local uploads, job-to-asset import, drag/drop, and a private SQLite-backed asset store.
+- Non-destructive crop/layer/outpaint/mask-preparation workspace plus a native Asset node that exposes saved images and masks to ComfyUI.
+- Same-origin local asset routes with bounded image decoding, safe metadata projection, artifact containment, and confirmed deletion.
+- Reference Inspector with before/after views and privacy-safe local evidence for attached assets, request encoding, and recorded OpenRouter responses; it never claims how strongly a model used a reference.
+
+### Changed
+
+- Studio Create uses ComfyUI partial execution targets so unrelated output branches are never queued by the beginner workflow.
+- Model/technique values are validated against live child combo options; incompatible requested settings remain at a surfaced model default.
+- Job pricing cards prefer primary generation/output SKUs and no longer rank incompatible billing units as if they were comparable.
+- Image references now keep visible selection order, show numbered badges, and accept local `@image_refN` shortcuts that compile to ordinary numbered prompt language.
+
+### Fixed
+
+- Blank image prompts are blocked before workflow submission with an actionable explanation that references do not replace instructions.
+- Exact duplicate image references are collapsed before provider validation and upload, preventing accidental duplicate reference charges.
+- Video references use either general guidance inputs or explicit first/last-frame inputs, so strict requests never mix incompatible provider modes.
+- Leaving the prompt field no longer replaces Create or Open in Canvas before the user's first click can fire.
+
+### Security
+
+- Uploaded assets are size/pixel bounded before decode, reject symlink traversal and private metadata, preserve displayed EXIF orientation, and keep transparent mask pixels unselected.
+- Public job history maps free-form provider failures to stable local messages so echoed prompts, URLs, paths, or embedded media cannot leak through the Studio API.
+
 ## [0.2.0] - 2026-08-03
 
 ### Changed
@@ -52,6 +83,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Video generation is not Zero Data Retention eligible according to OpenRouter's video guide.
 - Cost calculations are catalogue-derived estimates and are not provider quotes.
 
-[Unreleased]: https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/tahabahrami/ComfyUI-OpenRouter-Studio/releases/tag/v0.1.0

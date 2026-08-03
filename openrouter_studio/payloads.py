@@ -17,6 +17,63 @@ NORMALIZED_IMAGE_FIELDS = (
     "background",
 )
 
+_IMAGE_REFERENCE_MENTION = re.compile(r"(?<![\w@])@image_ref(\d+)\b", re.IGNORECASE)
+_REFERENCE_ORDINALS = (
+    "",
+    "first",
+    "second",
+    "third",
+    "fourth",
+    "fifth",
+    "sixth",
+    "seventh",
+    "eighth",
+    "ninth",
+    "tenth",
+    "eleventh",
+    "twelfth",
+    "thirteenth",
+    "fourteenth",
+    "fifteenth",
+    "sixteenth",
+)
+
+
+def _unique_reference_urls(reference_urls: list[str]) -> list[str]:
+    """Collapse exact duplicate inputs without changing first-seen reference order."""
+
+    return list(dict.fromkeys(reference_urls))
+
+
+def _image_prompt(prompt: Any, *, reference_count: int) -> str:
+    """Validate image instructions and compile local reference shortcuts."""
+
+    text = str(prompt or "").strip()
+    if not text:
+        if reference_count:
+            raise ValueError(
+                "Add an instruction in the image prompt field. Connected references are visual "
+                "context, but OpenRouter still requires a text prompt. Example: 'Keep the subject "
+                "from the first reference image and change the background to a snowy forest.'"
+            )
+        raise ValueError("Image prompt cannot be empty")
+
+    def replace_mention(match: re.Match[str]) -> str:
+        index = int(match.group(1))
+        if index < 1 or index > reference_count:
+            noun = "image" if reference_count == 1 else "images"
+            verb = "is" if reference_count == 1 else "are"
+            raise ValueError(
+                f"Prompt mentions @image_ref{index}, but only {reference_count} unique reference "
+                f"{noun} {verb} connected. Connect reference_{index} or change the mention; exact "
+                "duplicate images are sent once."
+            )
+        if index < len(_REFERENCE_ORDINALS):
+            return f"the {_REFERENCE_ORDINALS[index]} reference image"
+        return f"reference image {index}"
+
+    return _IMAGE_REFERENCE_MENTION.sub(replace_mention, text)
+
 
 def _descriptor(model: dict[str, Any], name: str) -> dict[str, Any] | None:
     supported = model.get("supported_parameters", {})
@@ -52,11 +109,12 @@ def build_image_payload(
     strict: bool,
 ) -> dict[str, Any]:
     model_id = str(model_config.get("model", "")).strip()
-    prompt = str(model_config.get("prompt", "")).strip()
     if not model_id:
         raise ValueError("An OpenRouter image model is required")
-    if not prompt:
-        raise ValueError("Image prompt cannot be empty")
+    unique_reference_urls = _unique_reference_urls(reference_urls)
+    prompt = _image_prompt(
+        model_config.get("prompt", ""), reference_count=len(unique_reference_urls)
+    )
     payload: dict[str, Any] = {"model": model_id, "prompt": prompt}
 
     # Explicit pixels are authoritative in OpenRouter's image API. Suppressing the two
@@ -107,13 +165,16 @@ def build_image_payload(
         payload["seed"] = int(model_config["seed"])
 
     reference_descriptor = _descriptor(model_metadata, "input_references")
-    if reference_urls:
+    if unique_reference_urls:
         if strict and reference_descriptor is None:
             raise ValueError(f"{model_id} does not advertise image references")
         if reference_descriptor:
-            _validate_descriptor("input_references", len(reference_urls), reference_descriptor)
+            _validate_descriptor(
+                "input_references", len(unique_reference_urls), reference_descriptor
+            )
         payload["input_references"] = [
-            {"type": "image_url", "image_url": {"url": url}} for url in reference_urls
+            {"type": "image_url", "image_url": {"url": url}}
+            for url in unique_reference_urls
         ]
 
     if provider:

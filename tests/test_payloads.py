@@ -60,6 +60,58 @@ class ImagePayloadTests(SnapshotMixin, unittest.TestCase):
         )
         self.assertIs(payload["provider"], provider)
 
+    def test_numbered_reference_mentions_expand_and_duplicates_collapse(self) -> None:
+        metadata = self.images["openai/gpt-image-2"]
+        first = "data:image/png;base64,FIRST"
+        second = "data:image/png;base64,SECOND"
+        payload = build_image_payload(
+            model_metadata=metadata,
+            model_config={
+                "model": metadata["id"],
+                "prompt": "Keep @image_ref1's subject and use @IMAGE_REF2 for style.",
+                "n": 1,
+            },
+            reference_urls=[first, first, second],
+            provider=None,
+            strict=True,
+        )
+
+        self.assertEqual(
+            payload["prompt"],
+            "Keep the first reference image's subject and use the second reference image for style.",
+        )
+        self.assertEqual(
+            payload["input_references"],
+            [
+                {"type": "image_url", "image_url": {"url": first}},
+                {"type": "image_url", "image_url": {"url": second}},
+            ],
+        )
+
+    def test_reference_mentions_and_prompt_fail_with_actionable_errors(self) -> None:
+        metadata = self.images["google/gemini-3-pro-image"]
+        reference = "data:image/png;base64,AAAA"
+        with self.assertRaisesRegex(ValueError, "still requires a text prompt"):
+            build_image_payload(
+                model_metadata=metadata,
+                model_config={"model": metadata["id"], "prompt": "", "n": 1},
+                reference_urls=[reference],
+                provider=None,
+                strict=True,
+            )
+        with self.assertRaisesRegex(ValueError, "@image_ref2.*only 1 unique"):
+            build_image_payload(
+                model_metadata=metadata,
+                model_config={
+                    "model": metadata["id"],
+                    "prompt": "Use @image_ref2 as the subject.",
+                    "n": 1,
+                },
+                reference_urls=[reference],
+                provider=None,
+                strict=True,
+            )
+
     def test_strict_image_validation_rejects_unsupported_and_out_of_range_values(self) -> None:
         metadata = self.images["google/gemini-3-pro-image"]
         with self.assertRaisesRegex(ValueError, "quality is not advertised"):

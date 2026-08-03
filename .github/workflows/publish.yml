@@ -43,7 +43,9 @@ jobs:
         run: |
           node --check web/openrouter_studio.js
           node --check web/migrations.js
-          node --test tests/frontend_migrations.test.mjs
+          node --check web/studio_logic.js
+          node --check web/studio_workspace.js
+          node --test tests/frontend_migrations.test.mjs tests/frontend_studio.test.mjs
       - name: Verify permanent Registry identity
         shell: bash
         run: |

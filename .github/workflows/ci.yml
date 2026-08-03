@@ -61,7 +61,9 @@ jobs:
         run: |
           node --check web/openrouter_studio.js
           node --check web/migrations.js
-      - name: Test frontend migrations
-        run: node --test tests/frontend_migrations.test.mjs
+          node --check web/studio_logic.js
+          node --check web/studio_workspace.js
+      - name: Test frontend behavior
+        run: node --test tests/frontend_migrations.test.mjs tests/frontend_studio.test.mjs
       - name: Check JavaScript formatting
-        run: npx --yes prettier@3.6.2 --check web/openrouter_studio.js web/migrations.js tests/frontend_migrations.test.mjs
+        run: npx --yes prettier@3.6.2 --check web/openrouter_studio.js web/migrations.js web/studio_logic.js web/studio_workspace.js tests/frontend_migrations.test.mjs tests/frontend_studio.test.mjs

@@ -8,6 +8,7 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any, Iterable
 
+import numpy as np
 import torch
 from comfy_api.latest import InputImpl, io as IO
 
@@ -47,16 +48,133 @@ from .specs import (
     spec_for,
     special_input_id,
 )
+from .studio_assets import get_asset, load_asset_image, load_asset_mask, public_asset
 
 
 CATEGORY_IMAGE = "OpenRouter Studio/Image"
 CATEGORY_VIDEO = "OpenRouter Studio/Video"
+CATEGORY_ASSETS = "OpenRouter Studio/Assets"
 CATEGORY_SYSTEM = "OpenRouter Studio/System"
 AUTOMATIC_PROVIDER = "automatic routing"
 MAX_VIDEO_REFERENCE_IMAGES = 9
 MAX_VIDEO_REFERENCE_VIDEOS = 3
 MAX_VIDEO_REFERENCE_AUDIO = 3
 TERMINAL_VIDEO_STATUSES = {"completed", "failed", "cancelled", "expired"}
+MAX_STUDIO_REFERENCE_MANIFEST_ITEMS = 16
+MAX_STUDIO_REFERENCE_MANIFEST_CHARS = 16_384
+_STUDIO_REFERENCE_ROLES = {
+    "auto",
+    "character",
+    "composition",
+    "context",
+    "first_frame",
+    "last_frame",
+    "lighting",
+    "product",
+    "style",
+    "subject",
+}
+_STUDIO_REFERENCE_MENTIONS = {"explicit", "guided", "context"}
+_STUDIO_REFERENCE_INPUT_SLOTS = {
+    "first_frame",
+    "input_references",
+    "last_frame",
+    "reference_audio",
+    "reference_audios",
+    "reference_image",
+    "reference_images",
+    "reference_video",
+    "reference_videos",
+}
+_STUDIO_REFERENCE_ASSET_ID = re.compile(
+    r"\A[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\Z"
+)
+_STUDIO_REFERENCE_NUMBERED_SLOT = re.compile(
+    r"\Areference_(?:image|video|audio)s?_\d{1,2}\Z"
+)
+
+
+def _sanitize_studio_reference_manifest(value: str) -> list[dict[str, Any]]:
+    """Parse the local Studio reference manifest into a small safe allowlist.
+
+    The manifest exists only to explain locally connected assets in the Studio UI.
+    It is deliberately not provider input, and malformed or unexpected data is
+    discarded instead of being copied into the ledger.
+    """
+
+    if (
+        not isinstance(value, str)
+        or not value.strip()
+        or len(value) > MAX_STUDIO_REFERENCE_MANIFEST_CHARS
+    ):
+        return []
+    try:
+        parsed = json.loads(value)
+    except (TypeError, ValueError):
+        return []
+    if not isinstance(parsed, list):
+        return []
+
+    sanitized: list[dict[str, Any]] = []
+    seen_ordinals: set[int] = set()
+    # Bound parsing work as well as the stored result. Invalid rows cannot push an
+    # unbounded amount of user-controlled data through the sanitizer.
+    for raw in parsed[: MAX_STUDIO_REFERENCE_MANIFEST_ITEMS * 4]:
+        if len(sanitized) >= MAX_STUDIO_REFERENCE_MANIFEST_ITEMS:
+            break
+        if not isinstance(raw, dict):
+            continue
+        ordinal = raw.get("ordinal")
+        if (
+            isinstance(ordinal, bool)
+            or not isinstance(ordinal, int)
+            or not 1 <= ordinal <= MAX_STUDIO_REFERENCE_MANIFEST_ITEMS
+            or ordinal in seen_ordinals
+        ):
+            continue
+
+        item: dict[str, Any] = {"ordinal": ordinal}
+        asset_id = raw.get("asset_id")
+        if isinstance(asset_id, str):
+            asset_id = asset_id.strip()
+            if _STUDIO_REFERENCE_ASSET_ID.fullmatch(asset_id):
+                item["asset_id"] = asset_id
+
+        role = raw.get("role")
+        if isinstance(role, str) and role.strip().lower() in _STUDIO_REFERENCE_ROLES:
+            item["role"] = role.strip().lower()
+
+        mention = raw.get("mention")
+        if isinstance(mention, str) and mention.strip().lower() in _STUDIO_REFERENCE_MENTIONS:
+            item["mention"] = mention.strip().lower()
+
+        input_slot = raw.get("input_slot")
+        if isinstance(input_slot, str):
+            input_slot = input_slot.strip().lower()
+            if (
+                input_slot in _STUDIO_REFERENCE_INPUT_SLOTS
+                or _STUDIO_REFERENCE_NUMBERED_SLOT.fullmatch(input_slot)
+            ):
+                item["input_slot"] = input_slot
+
+        # An ordinal by itself carries no useful Inspector context.
+        if len(item) == 1:
+            continue
+        sanitized.append(item)
+        seen_ordinals.add(ordinal)
+    return sanitized
+
+
+def _local_request_summary(
+    payload: dict[str, Any], studio_reference_manifest: str
+) -> dict[str, Any]:
+    """Build a redacted ledger summary with optional local-only Studio context."""
+
+    summary = redact_payload(payload)
+    manifest = _sanitize_studio_reference_manifest(studio_reference_manifest)
+    if manifest:
+        summary["studio_reference_manifest"] = manifest
+    return summary
 
 
 def _preferred(options: list[Any], *preferences: Any) -> Any:
@@ -215,10 +333,17 @@ def _image_model_inputs(model: dict[str, Any]) -> list[IO.Input]:
     inputs: list[IO.Input] = [
         IO.String.Input(
             "prompt",
+            display_name="prompt (required)",
             default="",
             multiline=True,
             dynamic_prompts=True,
-            tooltip="Describe the image or edit. The prompt is hashed, not stored, in the local ledger.",
+            placeholder="Required — describe what to create or change from the references",
+            tooltip=(
+                "Required even when references are connected. Refer to them as the first/second "
+                "reference image, or use the Studio shortcuts @image_ref1, @image_ref2, and so on. "
+                "Shortcuts become ordinary numbered language before submission. The prompt is "
+                "hashed, not stored, in the local ledger."
+            ),
         ),
         IO.String.Input(
             "size",
@@ -303,7 +428,11 @@ def _image_model_inputs(model: dict[str, Any]) -> list[IO.Input]:
                     names=[f"reference_{index}" for index in range(1, reference_max + 1)],
                     min=0,
                 ),
-                tooltip=f"Optional local image references; this endpoint advertises up to {reference_max}.",
+                tooltip=(
+                    f"Optional ordered image references; this endpoint advertises up to {reference_max}. "
+                    "reference_1 is the first image, reference_2 is the second, and exact duplicates "
+                    "are sent once. No provider-side @ ID is required."
+                ),
             )
         )
     inputs.extend(_provider_inputs(model, media_type="image"))
@@ -755,6 +884,16 @@ class OpenRouterStudioImage(IO.ComfyNode):
                     step=30,
                     advanced=True,
                 ),
+                IO.String.Input(
+                    "studio_reference_manifest",
+                    default="",
+                    multiline=False,
+                    advanced=True,
+                    tooltip=(
+                        "Local-only Reference Inspector metadata. OpenRouter Studio manages this "
+                        "automatically; it is never sent to OpenRouter."
+                    ),
+                ),
                 IO.Int.Input(
                     "rerun_nonce",
                     default=0,
@@ -784,6 +923,7 @@ class OpenRouterStudioImage(IO.ComfyNode):
         save_raw_artifacts: bool,
         reference_max_megapixels: float,
         request_timeout_seconds: int,
+        studio_reference_manifest: str,
         rerun_nonce: int,
     ) -> IO.NodeOutput:
         del rerun_nonce
@@ -819,7 +959,7 @@ class OpenRouterStudioImage(IO.ComfyNode):
             media_type="image",
             model_id=model_id,
             prompt=str(model.get("prompt") or ""),
-            request_summary=redact_payload(payload),
+            request_summary=_local_request_summary(payload, studio_reference_manifest),
             request_fingerprint=payload,
         )
         client = OpenRouterClient(timeout=float(request_timeout_seconds))
@@ -959,6 +1099,16 @@ class OpenRouterStudioVideo(IO.ComfyNode):
                     advanced=True,
                     tooltip="Stopping local polling does not cancel the remote job.",
                 ),
+                IO.String.Input(
+                    "studio_reference_manifest",
+                    default="",
+                    multiline=False,
+                    advanced=True,
+                    tooltip=(
+                        "Local-only Reference Inspector metadata. OpenRouter Studio manages this "
+                        "automatically; it is never sent to OpenRouter."
+                    ),
+                ),
                 IO.Int.Input(
                     "rerun_nonce",
                     default=0,
@@ -990,6 +1140,7 @@ class OpenRouterStudioVideo(IO.ComfyNode):
         callback_url: str,
         poll_interval_seconds: float,
         poll_timeout_seconds: int,
+        studio_reference_manifest: str,
         rerun_nonce: int,
     ) -> IO.NodeOutput:
         del rerun_nonce
@@ -1108,7 +1259,7 @@ class OpenRouterStudioVideo(IO.ComfyNode):
             media_type="video",
             model_id=model_id,
             prompt=prompt,
-            request_summary=redact_payload(payload),
+            request_summary=_local_request_summary(payload, studio_reference_manifest),
             request_fingerprint=payload,
             estimated_cost=estimated,
         )
@@ -1432,9 +1583,101 @@ class OpenRouterStudioStatus(IO.ComfyNode):
         )
 
 
+class OpenRouterStudioAsset(IO.ComfyNode):
+    """Load a non-destructive Studio editor asset into the Comfy graph."""
+
+    @classmethod
+    def define_schema(cls) -> IO.Schema:
+        return IO.Schema(
+            node_id="OpenRouterStudioAsset",
+            display_name="OpenRouter Studio · Asset",
+            category=CATEGORY_ASSETS,
+            description=(
+                "Load an image and optional painted mask saved by Studio Mode. "
+                "The asset identifier is local to this ComfyUI installation."
+            ),
+            search_aliases=[
+                "OpenRouter asset",
+                "Studio image",
+                "Studio mask",
+                "edited image",
+            ],
+            inputs=[
+                IO.String.Input(
+                    "asset_id",
+                    default="",
+                    placeholder="Studio asset UUID",
+                    tooltip=(
+                        "Created automatically by the Job & Asset Center or Image "
+                        "Editing Workspace. It contains no API key or prompt."
+                    ),
+                ),
+                IO.Boolean.Input(
+                    "use_saved_mask",
+                    default=True,
+                    tooltip=(
+                        "Use the mask painted in Studio when present. Otherwise the "
+                        "MASK output is derived from image transparency."
+                    ),
+                ),
+            ],
+            outputs=[
+                IO.Image.Output(display_name="image"),
+                IO.Mask.Output(display_name="mask"),
+                IO.String.Output(display_name="asset name"),
+                IO.String.Output(display_name="asset metadata JSON"),
+            ],
+        )
+
+    @classmethod
+    async def execute(cls, asset_id: str, use_saved_mask: bool) -> IO.NodeOutput:
+        identifier = asset_id.strip()
+        if not identifier:
+            raise ValueError("Choose an asset in OpenRouter Studio or enter its asset ID")
+        record = get_asset(identifier)
+        if record is None:
+            raise ValueError(
+                f"Studio asset {identifier!r} was not found on this ComfyUI installation"
+            )
+
+        try:
+            image = load_asset_image(identifier)
+        except Exception as exc:
+            raise ValueError(f"Studio asset {identifier!r} could not be decoded") from exc
+
+        pixels = np.asarray(image, dtype=np.float32) / 255.0
+        image_tensor = torch.from_numpy(pixels[..., :3].copy()).unsqueeze(0)
+        mask_tensor = torch.from_numpy((1.0 - pixels[..., 3]).copy()).unsqueeze(0)
+
+        if use_saved_mask:
+            try:
+                saved_mask = load_asset_mask(identifier)
+                if saved_mask is not None:
+                    # Ingest rejects size mismatches. Keep this guard explicit
+                    # so manually corrupted stores fail instead of distorting a
+                    # user's carefully painted mask.
+                    if saved_mask.size != image.size:
+                        raise ValueError("saved mask dimensions no longer match the image")
+                    mask_values = np.asarray(saved_mask, dtype=np.float32) / 255.0
+                    mask_tensor = torch.from_numpy(mask_values.copy()).unsqueeze(0)
+            except Exception as exc:
+                raise ValueError(
+                    f"Studio asset {identifier!r} has an unreadable saved mask"
+                ) from exc
+
+        metadata = public_asset(record)
+        return IO.NodeOutput(
+            image_tensor,
+            mask_tensor,
+            str(metadata.get("name") or "Studio asset"),
+            compact_metadata(metadata),
+        )
+
+
 NODE_LIST: list[type[IO.ComfyNode]] = [
     OpenRouterStudioImage,
     OpenRouterStudioVideo,
     OpenRouterStudioResumeVideo,
+    OpenRouterStudioAsset,
     OpenRouterStudioStatus,
 ]
